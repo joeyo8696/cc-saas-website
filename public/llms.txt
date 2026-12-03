@@ -43,6 +43,9 @@ What Torvana does:
 - Referring attorney portal with real-time case and record status (scoped per firm)
 - HIPAA authorization automation and medical record retrieval (targets 24–48 hour turnaround; timing varies by source)
 - AI-generated medical chronology delivered with records
+- Referral review: hold new referrals until accepted, with optional score-based acceptance
+- Funder portal: scoped logins for funders, with control over patient names, charges, advances, forgiveness dates, and settlements
+- Finance and referral reports: accounts receivable, settlements by location, post-treatment queue, CSV export, scheduled email, and portal sharing after admin approval
 - Medical lien and letter of protection (LOP) case visibility for referring counsel
 - Runs alongside existing PACS, RIS, or EHR systems — it does not replace them
 

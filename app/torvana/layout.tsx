@@ -51,6 +51,9 @@ const torvanaSoftwareSchema = {
     'HIPAA authorization automation and medical record retrieval',
     'AI-generated medical chronology',
     'Medical lien and letter of protection (LOP) case visibility for referring counsel',
+    'Funder portal with scoped logins, advances, and forgiveness dates',
+    'Accounts receivable, settlement, and post-treatment reports with CSV export, scheduled email, and portal sharing',
+    'Referral review with optional score-based acceptance',
     'Runs alongside existing PACS, RIS, or EHR systems',
   ],
   audience: {
@@ -159,9 +162,11 @@ export const metadata: Metadata = {
   title: {
     absolute: 'Torvana — PI Attorney Referral Software for Specialty Medical Practices',
   },
-  description: `${TORVANA_ENTITY} Built for imaging centers, surgery centers, orthopedics, and pain management — with a referring-attorney portal, lien/LOP visibility, and medical record retrieval that runs alongside your PACS, RIS, or EHR.`,
+  description: `${TORVANA_ENTITY} Built for imaging centers, surgery centers, orthopedics, and pain management — with a referring-attorney portal, lien/LOP visibility, funder portals, finance reports, and medical record retrieval that runs alongside your PACS, RIS, or EHR.`,
   keywords: [
     'personal injury referral software for medical practices',
+    'medical funding portal for personal injury practices',
+    'finance reports for PI referral practices',
     'PI attorney portal for imaging centers',
     'PI attorney portal for surgery centers',
     'PI attorney portal for orthopedic practices',

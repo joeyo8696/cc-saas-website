@@ -10,7 +10,7 @@ export type TorvanaFaqItem = { q: string; a: string }
 export const torvanaFaqs: TorvanaFaqItem[] = [
   {
     q: 'What is Torvana?',
-    a: `${TORVANA_ENTITY} It is built for imaging centers, surgery centers, orthopedic practices, and pain management practices — covering patient intake, appointment scheduling, automated recall, HIPAA authorization, medical record retrieval, AI medical chronologies, and a referring-attorney portal. Torvana runs alongside your existing PACS, RIS, or EHR.`,
+    a: `${TORVANA_ENTITY} It is built for imaging centers, surgery centers, orthopedic practices, and pain management practices — covering patient intake, appointment scheduling, automated recall, HIPAA authorization, medical record retrieval, AI medical chronologies, a referring-attorney portal, referral review, funder portals, and finance reporting. Torvana runs alongside your existing PACS, RIS, or EHR.`,
   },
   {
     q: 'Is Torvana built for medical imaging centers?',
@@ -79,5 +79,17 @@ export const torvanaFaqs: TorvanaFaqItem[] = [
   {
     q: "Does Torvana work for practices that aren't PI-referral-based?",
     a: "Torvana is purpose-built around the PI attorney referral relationship — lien case tracking, attorney-facing status visibility, and record retrieval automation tied to that workflow. If that's not a meaningful part of your referral base, a general patient engagement platform may be a better fit.",
+  },
+  {
+    q: 'Can funders see our cases?',
+    a: 'Yes, if you choose. Each funder signs in to its own portal and sees only the cases it has funded. You decide what it sees: patient names or a patient number instead, case status, charges and balance, advances and forgiveness dates, and settlements and liens. You can also limit a funder to particular locations or providers, so it only sees cases with charges there.',
+  },
+  {
+    q: 'What reports does Torvana include?',
+    a: 'Accounts receivable, settlements by location, a post-treatment queue for cases waiting on a resolution, and roll-ups by entity, provider and custom field. Standard reports come ready to use, and your team can build custom reports. Results download as CSV, can be emailed to staff on a daily, weekly or monthly schedule, and can be shared to funder or attorney portals once an admin approves them.',
+  },
+  {
+    q: 'What is referral review?',
+    a: 'An optional step where a new referral waits until someone accepts it. Staff can review every referral, or an automatic score can accept the strong ones; the rest wait for staff. No referral is declined automatically. When a referral is accepted, the patient can be sent an intake form by text, email or both.',
   },
 ]

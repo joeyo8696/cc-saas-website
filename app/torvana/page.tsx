@@ -6,7 +6,7 @@ import Link from 'next/link'
 import {
   ArrowUpRight, ArrowRight, Check, LockKeyhole,
   Pause, Play, Plus, Minus, FileText, CalendarDays,
-  Smartphone, Bell, X,
+  Smartphone, Bell, X, Wallet, BarChart3, ClipboardCheck,
 } from 'lucide-react'
 import Footer from '@/components/Footer'
 import Nav from '@/components/nav/Nav'
@@ -97,6 +97,82 @@ const modules = [
     label: 'The story, in order.',
     note: 'Chronology delivered · Ready for review',
   },
+  {
+    name: 'Referral review',
+    short: 'Every referral gets a decision.',
+    copy: 'Hold each new referral until someone accepts it, or let an automatic score accept the strong ones. Nothing is declined automatically, and an accepted patient can be sent an intake form.',
+    icon: ClipboardCheck,
+    rows: ['Referral received', 'Waiting for review', 'Accepted by your team', 'Intake form sent'],
+    tag: 'Staff view',
+    label: 'Nothing waits by accident.',
+    note: 'Strong referrals can be accepted on their own.',
+  },
+  {
+    name: 'Funder portal',
+    short: 'Funders see their own cases.',
+    copy: 'Give each funder a login scoped to the cases it paid for. Show its advances and forgiveness dates, choose whether patient names appear, and limit it to particular locations or providers.',
+    icon: Wallet,
+    rows: ['Funder login active', 'Limited to one location', 'Advances and forgiveness dates', 'Balance and charges shown'],
+    tag: 'Funder view',
+    label: 'Every case it funded. Nothing more.',
+    note: 'Scoped to this funder\'s cases.',
+  },
+  {
+    name: 'Reports and analytics',
+    short: 'The money, in numbers you can run.',
+    copy: 'Accounts receivable, settlements by location, a post-treatment queue and entity roll-ups. Run standard reports or build your own, download CSV, email a schedule to staff, or share a report to a funder or attorney portal once an admin approves it.',
+    icon: BarChart3,
+    rows: ['Accounts receivable run', 'Post-treatment queue reviewed', 'Shared to funder portal', 'Admin approval recorded'],
+    tag: 'Reports',
+    label: 'Charged, paid, and still owed.',
+    note: 'Same numbers on screen and in the CSV.',
+  },
+]
+
+const screenshots = [
+  {
+    label: 'Funders',
+    url: 'yourpractice.example/staff/funders',
+    src: '/images/torvana-staff-funders.png',
+    alt: 'Torvana — Funders page with funder logins, location and provider limits, and visibility settings',
+    caption: 'Give each funder its own login, limit it to the locations or providers it pays for, and choose what it can see.',
+  },
+  {
+    label: 'Funder portal',
+    url: 'yourpractice.example/funder/cases',
+    src: '/images/torvana-funder-cases.png',
+    alt: 'Torvana — Funder portal listing the cases shared with a funder, with charged and balance totals',
+    caption: 'A funder sees only the cases shared with it: status, charges, balance and advances, with totals across the top.',
+  },
+  {
+    label: 'Receivables',
+    url: 'yourpractice.example/staff/reports',
+    src: '/images/torvana-reports-receivable.png',
+    alt: 'Torvana — Accounts receivable report with case balance by status and totals by funder',
+    caption: 'Charged, paid, adjusted and still owed, by funder and case status, with advances owed for each funder. Download the same numbers as CSV.',
+  },
+  {
+    label: 'Settlements',
+    url: 'yourpractice.example/staff/reports',
+    src: '/images/torvana-reports-settlements.png',
+    alt: 'Torvana — Settlements by location report with settlement rate, reductions and amounts received',
+    caption: 'Settlements by location: cases, settlement rate, charged, settled, reductions and money received at each location.',
+  },
+  {
+    label: 'Post-treatment queue',
+    url: 'yourpractice.example/staff/reports',
+    src: '/images/torvana-reports-queue.png',
+    alt: 'Torvana — Post-treatment queue of patients who finished treatment with nothing settled, longest waiting first',
+    caption: 'Patients who finished treatment with nothing settled yet, longest waiting first, with the lien status and funder for each.',
+  },
+  {
+    label: 'Attorney portal',
+    url: 'yourpractice.example/attorney/patients',
+    src: '/images/torvana-attorney-records.png',
+    alt: 'Torvana — Referring attorney view of a patient with delivered medical records and chronology downloads',
+    caption: 'When records are delivered, the referring attorney downloads the chronology, itemized bill and complete packet from one page.',
+  },
+
 ]
 
 function Brand({ white = false }: { white?: boolean }) {
@@ -258,6 +334,7 @@ export default function TorvanaPage() {
   }
 
   const mod = modules[activeModule]
+  const shot = screenshots[screenshotTab]
 
   return (
     <>
@@ -291,7 +368,7 @@ export default function TorvanaPage() {
               {TORVANA_ENTITY}
             </p>
             <p className="tv-hero-lede" style={{ marginTop: '12px', fontSize: '15px', color: '#7a768f' }}>
-              Connect patients, your practice, and the attorneys who refer to you — imaging centers, orthopedics, surgery centers, and pain management in the PI referral loop.
+              Connect patients, your practice, the attorneys who refer to you, and the funders who advance their care — imaging centers, orthopedics, surgery centers, and pain management in the PI referral loop.
             </p>
             <div className="tv-hero-actions">
               <button className="tv-btn-primary" onClick={() => setModalOpen(true)}>
@@ -433,63 +510,25 @@ export default function TorvanaPage() {
           <div className="tv-shell tv-screenshot-inner">
             <p className="tv-screenshot-label">The platform in action</p>
             <div className="tv-screenshot-tabs">
-              {[
-                'Referring Providers',
-                'Medical Records',
-                'Workflow Automation',
-                'Analytics',
-              ].map((label, i) => (
+              {screenshots.map((item, i) => (
                 <button
-                  key={label}
+                  key={item.label}
                   className={`tv-screenshot-tab${screenshotTab === i ? ' active' : ''}`}
                   onClick={() => setScreenshotTab(i)}
+                  aria-pressed={screenshotTab === i}
                 >
-                  {label}
+                  {item.label}
                 </button>
               ))}
             </div>
-            {screenshotTab === 0 && (
-              <div className="tv-browser-frame" style={{ cursor: 'zoom-in' }} onClick={() => setLightboxSrc('/images/torvana-referring-providers.png')}>
-                <div className="tv-browser-bar">
-                  <div className="tv-browser-dots"><span /><span /><span /></div>
-                  <div className="tv-browser-url"><span className="tv-browser-url-dot" />app.casecompass.io/referring-providers</div>
-                </div>
-                <img src="/images/torvana-referring-providers.png" alt="Torvana — Referring Providers dashboard" style={{ width: '100%', height: 'auto', display: 'block' }} />
+            <div className="tv-browser-frame" style={{ cursor: 'zoom-in' }} onClick={() => setLightboxSrc(shot.src)}>
+              <div className="tv-browser-bar">
+                <div className="tv-browser-dots"><span /><span /><span /></div>
+                <div className="tv-browser-url"><span className="tv-browser-url-dot" />{shot.url}</div>
               </div>
-            )}
-            {screenshotTab === 1 && (
-              <div className="tv-browser-frame" style={{ cursor: 'zoom-in' }} onClick={() => setLightboxSrc('/images/torvana-ai-chronology.png')}>
-                <div className="tv-browser-bar">
-                  <div className="tv-browser-dots"><span /><span /><span /></div>
-                  <div className="tv-browser-url"><span className="tv-browser-url-dot" />app.casecompass.io/medical-records</div>
-                </div>
-                <img src="/images/torvana-ai-chronology.png" alt="Torvana — AI medical chronology and records" style={{ width: '100%', height: 'auto', display: 'block' }} />
-              </div>
-            )}
-            {screenshotTab === 2 && (
-              <div className="tv-browser-frame" style={{ cursor: 'zoom-in' }} onClick={() => setLightboxSrc('/images/torvana-timeline-builder.png')}>
-                <div className="tv-browser-bar">
-                  <div className="tv-browser-dots"><span /><span /><span /></div>
-                  <div className="tv-browser-url"><span className="tv-browser-url-dot" />app.casecompass.io/timeline-builder</div>
-                </div>
-                <img src="/images/torvana-timeline-builder.png" alt="Torvana — Intake workflow automation timeline builder" style={{ width: '100%', height: 'auto', display: 'block' }} />
-              </div>
-            )}
-            {screenshotTab === 3 && (
-              <div className="tv-browser-frame" style={{ cursor: 'zoom-in' }} onClick={() => setLightboxSrc('/images/torvana-analytics.png')}>
-                <div className="tv-browser-bar">
-                  <div className="tv-browser-dots"><span /><span /><span /></div>
-                  <div className="tv-browser-url"><span className="tv-browser-url-dot" />app.casecompass.io/analytics</div>
-                </div>
-                <img src="/images/torvana-analytics.png" alt="Torvana — Referral intake analytics and marketing funnel" style={{ width: '100%', height: 'auto', display: 'block' }} />
-              </div>
-            )}
-            <p className="tv-screenshot-caption">
-              {screenshotTab === 0 && 'Manage every referring provider and patient in one queue — track intake status, leads and outreach from a single view.'}
-              {screenshotTab === 1 && 'Retrieved records are assembled into a dated chronology with record flags, diagnoses and billing totals — delivered back to the referrer automatically.'}
-              {screenshotTab === 2 && 'Visual workflow automation for every referral path. Build intake sequences, scheduling triggers, appointment reminders and EHR push steps — no code required.'}
-              {screenshotTab === 3 && 'Track intake completion rates, timeline performance and marketing funnel drop-off by referral source — so you know which relationships are working.'}
-            </p>
+              <img src={shot.src} alt={shot.alt} style={{ width: '100%', height: 'auto', display: 'block' }} />
+            </div>
+            <p className="tv-screenshot-caption">{shot.caption}</p>
           </div>
         </section>
 
@@ -497,7 +536,7 @@ export default function TorvanaPage() {
         <section className="tv-platform tv-shell" id="platform">
           <div className="tv-section-top">
             <span className="tv-eyebrow">02 / THE PLATFORM</span>
-            <span className="tv-section-aside">Six modules. One connected workflow.</span>
+            <span className="tv-section-aside">Eight modules. One connected workflow.</span>
           </div>
           <div className="tv-section-heading">
             <h2>Every step has<br /><em>somewhere to go.</em></h2>
