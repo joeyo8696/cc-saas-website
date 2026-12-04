@@ -280,11 +280,27 @@
   .tv-intake-showcase-inner { grid-template-columns: 1fr; gap: 40px; }
 }
 
-/* Screenshot showcase section */
-.tv-screenshot-section { padding: 80px 0 90px; }
-.tv-screenshot-inner { max-width: 1280px; margin: 0 auto; }
+/* Feature showcase */
+.tv-features { padding: 80px 0 40px; }
+.tv-feature-group { margin-top: 70px; }
+.tv-feature-group-head { max-width: 640px; margin-bottom: 20px; }
+.tv-feature-group-head .tv-eyebrow { margin-bottom: 18px; }
+.tv-feature-group-head h2 { font-size: clamp(32px, 3.2vw, 50px); margin-bottom: 14px; }
+.tv-feature-group-head p { font-size: 16px; line-height: 1.7; color: #656576; }
+.tv-feature { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; align-items: center; padding: 56px 0; border-top: 1px solid var(--tv-line); }
+.tv-feature-group-head + .tv-feature { margin-top: 20px; }
+.tv-feature-flip { grid-template-columns: 1.5fr 1fr; }
+.tv-feature-flip .tv-feature-copy { order: 2; }
+.tv-feature-flip .tv-feature-frame { order: 1; }
+.tv-feature-tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #504ce2; background: #f0eeff; border-radius: 4px; padding: 5px 10px; margin-bottom: 18px; }
+.tv-feature-copy h3 { font-size: clamp(26px, 2.4vw, 36px); line-height: 1.15; margin-bottom: 16px; }
+.tv-feature-copy p { font-size: 16px; line-height: 1.75; max-width: 440px; }
+.tv-feature-frame { min-width: 0; }
+@media (max-width: 900px) {
+  .tv-feature, .tv-feature-flip { grid-template-columns: 1fr; gap: 28px; padding: 40px 0; }
+  .tv-feature-flip .tv-feature-copy, .tv-feature-flip .tv-feature-frame { order: initial; }
+}
 .tv-screenshot-label { text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; margin-bottom: 24px; }
-.tv-screenshot-caption { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 16px; line-height: 1.6; }
 
 /* Faux browser chrome */
 .tv-browser-frame {
@@ -333,29 +349,6 @@
   flex-shrink: 0;
 }
 .tv-browser-frame img { display: block; width: 100%; height: auto; }
-
-/* Screenshot tabs */
-.tv-screenshot-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-bottom: 28px;
-  flex-wrap: wrap;
-}
-.tv-screenshot-tab {
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  background: transparent;
-  border: 1px solid #dddae8;
-  color: #8a84a0;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-.tv-screenshot-tab:hover { background: #f5f3ff; border-color: #c5bef7; color: #504ce2; }
-.tv-screenshot-tab.active { background: #504ce2; border-color: #504ce2; color: white; }
 
 /* FAQ section */
 .tv-faq-section { padding: 80px 0 70px; border-top: 1px solid var(--tv-line); }

@@ -129,50 +129,194 @@ const modules = [
   },
 ]
 
-const screenshots = [
-  {
-    label: 'Funders',
-    url: 'yourpractice.example/staff/funders',
-    src: '/images/torvana-staff-funders.png',
-    alt: 'Torvana — Funders page with funder logins, location and provider limits, and visibility settings',
-    caption: 'Give each funder its own login, limit it to the locations or providers it pays for, and choose what it can see.',
-  },
-  {
-    label: 'Funder portal',
-    url: 'yourpractice.example/funder/cases',
-    src: '/images/torvana-funder-cases.png',
-    alt: 'Torvana — Funder portal listing the cases shared with a funder, with charged and balance totals',
-    caption: 'A funder sees only the cases shared with it: status, charges, balance and advances, with totals across the top.',
-  },
-  {
-    label: 'Receivables',
-    url: 'yourpractice.example/staff/reports',
-    src: '/images/torvana-reports-receivable.png',
-    alt: 'Torvana — Accounts receivable report with case balance by status and totals by funder',
-    caption: 'Charged, paid, adjusted and still owed, by funder and case status, with advances owed for each funder. Download the same numbers as CSV.',
-  },
-  {
-    label: 'Settlements',
-    url: 'yourpractice.example/staff/reports',
-    src: '/images/torvana-reports-settlements.png',
-    alt: 'Torvana — Settlements by location report with settlement rate, reductions and amounts received',
-    caption: 'Settlements by location: cases, settlement rate, charged, settled, reductions and money received at each location.',
-  },
-  {
-    label: 'Post-treatment queue',
-    url: 'yourpractice.example/staff/reports',
-    src: '/images/torvana-reports-queue.png',
-    alt: 'Torvana — Post-treatment queue of patients who finished treatment with nothing settled, longest waiting first',
-    caption: 'Patients who finished treatment with nothing settled yet, longest waiting first, with the lien status and funder for each.',
-  },
-  {
-    label: 'Attorney portal',
-    url: 'yourpractice.example/attorney/patients',
-    src: '/images/torvana-attorney-records.png',
-    alt: 'Torvana — Referring attorney view of a patient with delivered medical records and chronology downloads',
-    caption: 'When records are delivered, the referring attorney downloads the chronology, itemized bill and complete packet from one page.',
-  },
+type Feature = {
+  label: string
+  title: string
+  copy: string
+  points: string[]
+  url: string
+  src: string
+  alt: string
+}
 
+const featureGroups: { eyebrow: string; title: string; intro: string; features: Feature[] }[] = [
+  {
+    eyebrow: 'Run the practice',
+    title: 'Every referral, patient and visit in one place.',
+    intro: 'Your front desk and care team work from the same screens, from the first referral to the last visit.',
+    features: [
+      {
+        label: 'Referral review',
+        title: 'Review each referral once.',
+        copy: 'Referrals from attorneys wait in one queue with a Waypoint score and the attorney’s own note. Accept with a click and the patient gets their intake form while the attorney is told.',
+        points: [
+          'Set the score where referrals are accepted automatically',
+          'Nothing is ever declined automatically',
+          'Declines always carry a reason',
+        ],
+        url: 'yourpractice.example/staff/referral-review',
+        src: '/images/torvana-referral-review.png',
+        alt: 'Torvana — Referral review queue with Waypoint scores, attorney notes, and accept and decline buttons',
+      },
+      {
+        label: 'Patient list',
+        title: 'Find any patient in seconds.',
+        copy: 'Search by name, phone, email or birthday. Narrow by case type, status, referring attorney, appointment or date added, or jump straight to a letter.',
+        points: [
+          'Status and sub-status on every row',
+          'Referring firm and attorney shown beside each patient',
+          'Next appointment and last visit at a glance',
+        ],
+        url: 'yourpractice.example/staff/patients',
+        src: '/images/torvana-staff-patients.png',
+        alt: 'Torvana — Patient list with search, filters, a letter index, and status, referrer and appointment columns',
+      },
+      {
+        label: 'Patient profile',
+        title: 'One profile for the whole case.',
+        copy: 'Waypoint AI scores every referred patient against your practice’s own criteria, and strong referrals are accepted into the practice automatically. The profile shows that score with its summary, strengths and red flags, the full status history, and the patient’s intake answers side by side.',
+        points: [
+          'Waypoint AI scoring drives auto-acceptance into your practice',
+          'Overview, activity and communications, finance, records and files',
+          'Every status change recorded, with where it came from',
+        ],
+        url: 'yourpractice.example/staff/patients/profile',
+        src: '/images/torvana-patient-profile.png',
+        alt: 'Torvana — Patient profile with Waypoint lead score, AI summary and the patient’s intake answers',
+      },
+      {
+        label: 'Communications',
+        title: 'Every message with a patient, in one thread.',
+        copy: 'Email, text, portal messages, phone calls and team notes with a patient live together. The Waiting tab shows who needs an answer, so nothing a patient sends is missed.',
+        points: [
+          'Waiting and All views, with unread counts',
+          'Sent and received messages color-coded in one conversation',
+          'Patient email replies land back in the same thread',
+        ],
+        url: 'yourpractice.example/staff/communications',
+        src: '/images/torvana-communications.png',
+        alt: 'Torvana — Communications page with a waiting list of patients and a conversation combining texts and emails',
+      },
+      {
+        label: 'Appointments',
+        title: 'A schedule with a column per location.',
+        copy: 'See the day or the week across every location. Confirmed, pending and cancelled visits are color-coded, and pending requests are confirmed or cancelled right on the board.',
+        points: [
+          'Filter by location, status and visit type',
+          'Day and week views',
+          'Pending requests wait for you to confirm or cancel',
+        ],
+        url: 'yourpractice.example/staff/appointments',
+        src: '/images/torvana-appointments.png',
+        alt: 'Torvana — Weekly appointment board with a color-coded visit for each patient at each location',
+      },
+    ],
+  },
+  {
+    eyebrow: 'Know the money',
+    title: 'Charged, paid, advanced and still owed.',
+    intro: 'Finance lives on each case and rolls up into reports you can send to funders and finance leads.',
+    features: [
+      {
+        label: 'Case finance',
+        title: 'Finance on every case.',
+        copy: 'Charges by provider and visit, what has been paid and adjusted, the balance, the lien, and the settlement, all on the patient’s own page.',
+        points: [
+          'Charges, funding advances, lien and settlement together',
+          'Balance updates as payments and adjustments are recorded',
+          'Lien letters signed in Torvana attach to the lien',
+        ],
+        url: 'yourpractice.example/staff/patients/finance',
+        src: '/images/torvana-patient-finance.png',
+        alt: 'Torvana — Patient finance panel with charges, paid, adjusted and balance totals, funding, lien and settlement',
+      },
+      {
+        label: 'Receivables',
+        title: 'Receivables by funder and status.',
+        copy: 'Charged, paid, adjusted and still owed, grouped by funder and case status, with the advances owed for each funder. Download the same numbers as CSV.',
+        points: [
+          'Totals by funder and by case status',
+          'Hover charts for exact figures',
+          'Schedule it to land in your inbox daily, weekly or monthly',
+        ],
+        url: 'yourpractice.example/staff/reports',
+        src: '/images/torvana-reports-receivable.png',
+        alt: 'Torvana — Accounts receivable report with case balance by status and totals by funder',
+      },
+      {
+        label: 'Settlements',
+        title: 'Settlements by location.',
+        copy: 'Cases, settlement rate, charged, settled, reductions and money received at each location, so you can see which sites are collecting.',
+        points: [
+          'Compare locations, providers or entities',
+          'Reductions shown next to what was received',
+          'Build your own version with the report builder',
+        ],
+        url: 'yourpractice.example/staff/reports',
+        src: '/images/torvana-reports-settlements.png',
+        alt: 'Torvana — Settlements by location report with settlement rate, reductions and amounts received',
+      },
+      {
+        label: 'Post-treatment queue',
+        title: 'Nothing sits unsettled and unnoticed.',
+        copy: 'Patients who finished treatment with nothing settled yet, longest waiting first, with the lien status and funder for each. You choose which statuses count.',
+        points: [
+          'Longest-waiting cases at the top',
+          'Lien status and funder beside every patient',
+          'Stale-case thresholds you control',
+        ],
+        url: 'yourpractice.example/staff/reports',
+        src: '/images/torvana-reports-queue.png',
+        alt: 'Torvana — Post-treatment queue of patients who finished treatment with nothing settled, longest waiting first',
+      },
+    ],
+  },
+  {
+    eyebrow: 'Keep partners in the loop',
+    title: 'Funders and attorneys see what you choose to show them.',
+    intro: 'Each partner gets their own login and their own view, so updates stop going through your front desk.',
+    features: [
+      {
+        label: 'Funders',
+        title: 'A login for every funder.',
+        copy: 'Give each funder its own login, limit it to the locations or providers it pays for, and choose exactly what it can see.',
+        points: [
+          'Limit by location or provider',
+          'Show or hide patient name, status, charges, advances, settlement and lien',
+          'Invite funders and change their access at any time',
+        ],
+        url: 'yourpractice.example/staff/funders',
+        src: '/images/torvana-staff-funders.png',
+        alt: 'Torvana — Funders page with funder logins, location and provider limits, and visibility settings',
+      },
+      {
+        label: 'Funder portal',
+        title: 'Funders answer their own questions.',
+        copy: 'A funder sees only the cases shared with it: status, charges, balance and advances, with totals across the top. It can also see its cases by location and by provider.',
+        points: [
+          'Totals for charged, balance and advanced',
+          'Case detail with charges, advances, settlement and lien',
+          'Reports you choose to share',
+        ],
+        url: 'yourpractice.example/funder/cases',
+        src: '/images/torvana-funder-cases.png',
+        alt: 'Torvana — Funder portal listing the cases shared with a funder, with charged and balance totals',
+      },
+      {
+        label: 'Attorney portal',
+        title: 'Attorneys get records without calling.',
+        copy: 'Referring attorneys see their referred patients and each patient’s status. When records are delivered, they download the chronology, itemized bill and complete packet from one page.',
+        points: [
+          'Firm-wide view, or just my patients',
+          'Referral, intake, appointment and records on one page',
+          'Chronology, itemized bill and complete packet as PDFs',
+        ],
+        url: 'yourpractice.example/attorney/patients',
+        src: '/images/torvana-attorney-records.png',
+        alt: 'Torvana — Referring attorney view of a patient with delivered medical records and chronology downloads',
+      },
+    ],
+  },
 ]
 
 function Brand({ white = false }: { white?: boolean }) {
@@ -279,7 +423,6 @@ export default function TorvanaPage() {
   const [downloaded, setDownloaded] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
-  const [screenshotTab, setScreenshotTab] = useState(0)
   const [faqOpen, setFaqOpen] = useState<number | null>(null)
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null)
 
@@ -334,7 +477,6 @@ export default function TorvanaPage() {
   }
 
   const mod = modules[activeModule]
-  const shot = screenshots[screenshotTab]
 
   return (
     <>
@@ -505,30 +647,40 @@ export default function TorvanaPage() {
           </div>
         </section>
 
-        {/* Screenshot showcase */}
-        <section className="tv-screenshot-section">
-          <div className="tv-shell tv-screenshot-inner">
+        {/* Feature showcase */}
+        <section className="tv-features" id="features">
+          <div className="tv-shell">
             <p className="tv-screenshot-label">The platform in action</p>
-            <div className="tv-screenshot-tabs">
-              {screenshots.map((item, i) => (
-                <button
-                  key={item.label}
-                  className={`tv-screenshot-tab${screenshotTab === i ? ' active' : ''}`}
-                  onClick={() => setScreenshotTab(i)}
-                  aria-pressed={screenshotTab === i}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <div className="tv-browser-frame" style={{ cursor: 'zoom-in' }} onClick={() => setLightboxSrc(shot.src)}>
-              <div className="tv-browser-bar">
-                <div className="tv-browser-dots"><span /><span /><span /></div>
-                <div className="tv-browser-url"><span className="tv-browser-url-dot" />{shot.url}</div>
+            {featureGroups.map((group) => (
+              <div className="tv-feature-group" key={group.eyebrow}>
+                <div className="tv-feature-group-head">
+                  <span className="tv-eyebrow"><span />{group.eyebrow.toUpperCase()}</span>
+                  <h2>{group.title}</h2>
+                  <p>{group.intro}</p>
+                </div>
+                {group.features.map((f, i) => (
+                  <article className={`tv-feature${i % 2 === 1 ? ' tv-feature-flip' : ''}`} key={f.label}>
+                    <div className="tv-feature-copy">
+                      <span className="tv-feature-tag">{f.label}</span>
+                      <h3>{f.title}</h3>
+                      <p>{f.copy}</p>
+                      <ul className="tv-intake-bullets">
+                        {f.points.map((pt) => (
+                          <li key={pt}><Check size={14} /> {pt}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="tv-browser-frame tv-feature-frame" style={{ cursor: 'zoom-in' }} onClick={() => setLightboxSrc(f.src)}>
+                      <div className="tv-browser-bar">
+                        <div className="tv-browser-dots"><span /><span /><span /></div>
+                        <div className="tv-browser-url"><span className="tv-browser-url-dot" />{f.url}</div>
+                      </div>
+                      <img src={f.src} alt={f.alt} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block' }} />
+                    </div>
+                  </article>
+                ))}
               </div>
-              <img src={shot.src} alt={shot.alt} style={{ width: '100%', height: 'auto', display: 'block' }} />
-            </div>
-            <p className="tv-screenshot-caption">{shot.caption}</p>
+            ))}
           </div>
         </section>
 
