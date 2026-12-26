@@ -21,7 +21,11 @@ export function trackEvent(name: string, params?: EventParams) {
       if (value !== undefined && value !== '') cleaned[key] = value
     }
   }
-  fn('event', name, cleaned)
+  try {
+    fn('event', name, cleaned)
+  } catch {
+    // Analytics must never interrupt a booking or lead submission.
+  }
 }
 
 export function captureAttribution() {

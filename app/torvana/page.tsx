@@ -8,6 +8,8 @@ import {
   Pause, Play, Plus, Minus, FileText, CalendarDays,
   Smartphone, Bell, X, Wallet, BarChart3, ClipboardCheck,
 } from 'lucide-react'
+import DemoModal from '@/components/DemoModal'
+import { trackEvent } from '@/lib/analytics'
 import Footer from '@/components/Footer'
 import Nav from '@/components/nav/Nav'
 import AnnouncementBanner from '@/components/AnnouncementBanner'
@@ -414,6 +416,8 @@ export default function TorvanaPage() {
   const [compareMode, setCompareMode] = useState<'before' | 'connected'>('connected')
   const [workflowStage, setWorkflowStage] = useState(0)
   const [flowStep, setFlowStep] = useState(0)
+  const [showScheduler, setShowScheduler] = useState(false)
+  const [briefSent, setBriefSent] = useState(false)
   const [modalOpen, setModalOpen] = useState(false)
   const [practice, setPractice] = useState('')
   const [challenge, setChallenge] = useState('')
@@ -452,8 +456,9 @@ export default function TorvanaPage() {
     }
     setSubmitError('')
     setSubmitting(true)
+    let accepted = false
     try {
-      await fetch('/api/torvana-brief', {
+      const response = await fetch('/api/torvana-brief', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -464,14 +469,18 @@ export default function TorvanaPage() {
           challenge,
         }),
       })
-    } catch (_e) {
-      // non-blocking — still download even if email fails
+      accepted = response.ok && (await response.json()).success === true
+    } catch {
+      // A visitor can still read the brief when notification delivery fails.
     }
+    setBriefSent(accepted)
+    trackEvent(accepted ? 'brief_request_sent' : 'brief_request_failed', { product: 'torvana' })
     const a = document.createElement('a')
     a.href = 'https://p9ymirxlwqlorquv.public.blob.vercel-storage.com/torvana-case-compass-brief.pdf'
     a.download = 'torvana-case-compass-brief.pdf'
     a.target = '_blank'
     a.click()
+    trackEvent('brief_download_click', { product: 'torvana' })
     setDownloaded(true)
     setSubmitting(false)
   }
@@ -904,14 +913,13 @@ export default function TorvanaPage() {
                 <button className="tv-btn-primary" onClick={() => setModalOpen(true)}>
                   Let&apos;s talk about your practice <ArrowUpRight size={19} />
                 </button>
-                <a
-                  href="https://scheduler.zoom.us/case-compass/torvana-demo"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setShowScheduler(true)}
                   className="tv-btn-outline"
                 >
                   Book a demo <ArrowUpRight size={17} />
-                </a>
+                </button>
               </div>
               <small>A conversation built around your practice.</small>
             </div>
@@ -950,6 +958,7 @@ export default function TorvanaPage() {
           </div>
         )}
 
+        <DemoModal isOpen={showScheduler} onClose={() => setShowScheduler(false)} product="torvana" />
         {/* Walkthrough modal */}
       {modalOpen && (
         <div className="tv-modal-backdrop" onClick={() => setModalOpen(false)}>
@@ -965,21 +974,20 @@ export default function TorvanaPage() {
                     <Check size={24} color="#fff" />
                   </div>
                   <span className="tv-eyebrow" style={{ justifyContent: 'center', marginBottom: '14px' }}>Brief downloaded</span>
-                  <h2 className="tv-modal-title" id="tv-modal-title" style={{ marginBottom: '14px' }}>We&apos;ll be in touch.</h2>
+                  <h2 className="tv-modal-title" id="tv-modal-title" style={{ marginBottom: '14px' }}>{briefSent ? 'We’ll be in touch.' : 'Your brief is ready.'}</h2>
                   <p className="tv-modal-desc" style={{ marginBottom: '24px' }}>
-                    Your brief is downloading now. Someone from our team will reach out to walk through your practice&apos;s workflow — usually within one business day.
+                    {briefSent ? 'Your brief is downloading now. Someone from our team will reach out, usually within one business day.' : 'Your brief is downloading, but your contact request did not go through. Book a demo below to reach our team.'}
                   </p>
-                  <a
-                    href="https://scheduler.zoom.us/case-compass/torvana-demo"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => { setModalOpen(false); setShowScheduler(true) }}
                     className="tv-btn-primary"
                     style={{ width: '100%', justifyContent: 'center', display: 'flex', marginBottom: '12px', textDecoration: 'none' }}
                   >
                     Book a demo now <ArrowUpRight size={17} />
-                  </a>
+                  </button>
                   <button className="tv-btn-ghost" onClick={() => setModalOpen(false)} style={{ width: '100%', justifyContent: 'center' }}>
-                    I&apos;ll wait for your call
+                    {briefSent ? 'I’ll wait for your call' : 'Close'}
                   </button>
                 </div>
               </>

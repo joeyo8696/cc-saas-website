@@ -6,6 +6,7 @@ import { Check, Pause, Play, X } from 'lucide-react'
 import AnnouncementBanner from '@/components/AnnouncementBanner'
 import Nav from '@/components/nav/Nav'
 import Footer from '@/components/Footer'
+import SchedulerFrame from '@/components/analytics/SchedulerFrame'
 import BrowserFrame from '@/components/ui/BrowserFrame'
 import ExpandableBrowserFrame from '@/components/ui/ExpandableBrowserFrame'
 import { captureAttribution, readAttribution, trackEvent } from '@/lib/analytics'
@@ -266,18 +267,6 @@ export default function DwellexPage() {
   useEffect(() => {
     captureAttribution()
   }, [])
-
-  useEffect(() => {
-    function onMessage(event: MessageEvent) {
-      if (event.origin !== 'https://scheduler.zoom.us') return
-      const data = event.data as { type?: string } | null
-      if (!data || data.type !== 'bookingForm') return
-      const attr = readAttribution()
-      trackEvent('dwellex_demo_submit', { source: attr.source || schedulerSource })
-    }
-    window.addEventListener('message', onMessage)
-    return () => window.removeEventListener('message', onMessage)
-  }, [schedulerSource])
 
   useEffect(() => {
     if (!schedulerOpen) return
@@ -621,7 +610,9 @@ export default function DwellexPage() {
                 <X size={18} />
               </button>
             </div>
-            <iframe
+            <SchedulerFrame
+              product="dwellex"
+              placement={schedulerSource}
               src={schedulerSrc}
               title="Schedule a Dwellex demo with Case Compass"
               className="dw-scheduler-frame"
