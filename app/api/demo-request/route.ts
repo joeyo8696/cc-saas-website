@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
-
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
@@ -26,7 +24,16 @@ export async function POST(request: Request) {
       )
     }
 
-    // Send email via Resend
+    const apiKey = process.env.RESEND_API_KEY?.trim()
+    if (!apiKey) {
+      console.error('RESEND_API_KEY is missing for /api/demo-request')
+      return NextResponse.json(
+        { error: 'Email delivery is unavailable' },
+        { status: 503, headers: CORS_HEADERS }
+      )
+    }
+
+    const resend = new Resend(apiKey)
     const { data, error } = await resend.emails.send({
       from: 'Case Compass <noreply@casecompass.io>',
       to: ['tcavan@casecompass.io', 'jorganisciak@casecompass.io'],
