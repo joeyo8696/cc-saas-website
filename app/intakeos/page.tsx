@@ -5,6 +5,10 @@ import type { Metadata } from 'next'
 
 const INTAKEOS_URL = 'https://www.casecompass.io/intakeos'
 
+const title = 'Legal Case Intake Software for Plaintiff Firms | IntakeOS'
+const description =
+  'Qualify leads with your own criteria, transfer live chats to staff and sign retainers in IntakeOS. Keep Filevine, Clio, Litify or Lead Docket.'
+
 const intakeosFaqSchema = faqSchemaFor(faqs)
 
 const intakeosSoftwareSchema = {
@@ -16,8 +20,7 @@ const intakeosSoftwareSchema = {
   applicationSubCategory: 'Legal Intake Software',
   operatingSystem: 'Web',
   url: INTAKEOS_URL,
-  description:
-    'IntakeOS is plaintiff-firm intake software from Case Compass: conversational intake, Waypoint AI scoring, live transfer, e-signatures, referral tracking, and CRM sync.',
+  description,
   featureList: [
     'Conversational intake across web, SMS, and voice',
     'Waypoint AI lead scoring with firm-defined criteria',
@@ -26,7 +29,7 @@ const intakeosSoftwareSchema = {
     'Referral partner portal and fee tracking',
     'Mass tort / MDL portfolio dashboards',
     'Marketing attribution from ad click to signed retainer',
-    'CRM sync with Litify, Filevine, LeadDocket, and Clio',
+    'CRM sync with Litify, Filevine, Lead Docket, and Clio',
   ],
   audience: {
     '@type': 'Audience',
@@ -47,10 +50,9 @@ const intakeosSoftwareSchema = {
 const intakeosWebPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'IntakeOS — Turn first contact into forward motion',
+  name: title,
   url: INTAKEOS_URL,
-  description:
-    'IntakeOS connects conversational intake, Waypoint AI scoring, live transfer and e-signatures for plaintiff law firms.',
+  description,
   isPartOf: {
     '@type': 'WebSite',
     name: 'Case Compass',
@@ -59,7 +61,7 @@ const intakeosWebPageSchema = {
   about: { '@type': 'SoftwareApplication', name: 'IntakeOS' },
   speakable: {
     '@type': 'SpeakableSpecification',
-    cssSelector: ['h1', '.io-headline p', '.eyebrow'],
+    cssSelector: ['.io-headline h1', '.io-headline p'],
   },
 }
 
@@ -73,38 +75,23 @@ const intakeosBreadcrumbSchema = {
 }
 
 export const metadata: Metadata = {
-  title: { absolute: 'IntakeOS — Legal Intake Software for Plaintiff Law Firms' },
-  description:
-    'IntakeOS helps plaintiff law firms qualify leads, score cases with Waypoint AI, sign retainers and sync intake data with their CRM.',
-  keywords: [
-    'legal intake software',
-    'IntakeOS',
-    'plaintiff law firm intake',
-    'AI legal intake',
-    'Waypoint AI scoring',
-    'mass tort intake software',
-    'law firm live transfer',
-    'legal e-signature intake',
-    'referral partner portal law firm',
-    'SimplyConvert alternative',
-  ],
+  title: { absolute: title },
+  description,
   alternates: {
     canonical: INTAKEOS_URL,
   },
   openGraph: {
     type: 'website',
-    title: 'IntakeOS — Turn first contact into forward motion.',
-    description:
-      'Conversational intake, Waypoint AI scoring, live transfer and e-signatures for plaintiff law firms.',
+    title,
+    description,
     url: INTAKEOS_URL,
     siteName: 'Case Compass',
     images: [{ url: '/images/intakeos-share.png', width: 1200, height: 630, alt: 'IntakeOS' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'IntakeOS — Legal Intake Software for Plaintiff Law Firms',
-    description:
-      'Conversational intake, Waypoint AI scoring, live transfer and e-signatures for plaintiff law firms.',
+    title,
+    description,
     images: ['/images/intakeos-share.png'],
   },
   robots: {

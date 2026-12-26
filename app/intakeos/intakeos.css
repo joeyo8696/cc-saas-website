@@ -27,8 +27,9 @@
   margin-bottom: 46px;
 }
 .io-headline h1 {
-  font-size: clamp(3.4rem, 6.2vw, 5.7rem);
+  font-size: clamp(3rem, 5vw, 4.6rem);
   line-height: 1.04;
+  text-wrap: balance;
 }
 .io-headline h1 em { color: var(--hot-purple); }
 .io-headline > div { max-width: 400px; justify-self: end; }
@@ -158,7 +159,7 @@
 .io-results .metrics strong {
   display: block;
   font-family: var(--font-heading), Manrope, sans-serif;
-  font-size: 4.5rem;
+  font-size: 5.3vw;
   line-height: 1.2;
   letter-spacing: -0.05em;
   font-weight: 500;
@@ -240,7 +241,7 @@
 @media (max-width: 1100px) {
   .io-hero-split { grid-template-columns: 1fr; gap: 22px; }
   .io-headline { gap: 35px; }
-  .io-headline h1 { font-size: 4.5rem; }
+  .io-headline h1 { font-size: 5.3vw; }
   .io-steps li { padding-right: 20px; }
   .io-steps li + li { padding-left: 20px; }
   .io-conversion-grid { gap: 45px; }
@@ -252,7 +253,7 @@
   .io-logo { width: 160px; }
   .io-lockup > span.io-label { padding-left: 18px; letter-spacing: 0.07em; }
   .io-headline { grid-template-columns: 1fr; gap: 24px; margin-bottom: 30px; }
-  .io-headline h1 { font-size: clamp(2.9rem, 9vw, 4.4rem); }
+  .io-headline h1 { font-size: clamp(2.25rem, 9vw, 4.4rem); }
   .io-headline > div { justify-self: start; max-width: 100%; }
   .io-journey { padding-block: 58px; }
   .io-steps { grid-template-columns: 1fr 1fr; }
@@ -283,4 +284,28 @@
     border-top: 1px solid #2b283e;
   }
   .io-lockup > span.io-label { font-size: 0.75rem; max-width: 150px; }
+}
+
+.io-comparison {
+  scroll-margin-top: 150px;
+  padding-block: clamp(54px, 6vw, 88px);
+  background: #edeaf4;
+  color: var(--cream-ink);
+}
+.io-comparison .eyebrow { color: var(--indigo); margin-bottom: 18px; }
+.io-comparison .io-test { max-width: 76ch; margin-top: 22px; }
+.io-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-block: 36px;
+}
+.io-options article { border-top: 1px solid #b5afce; padding-top: 22px; }
+.io-options h3 { font-size: 1.375rem; margin-bottom: 12px; }
+.io-options p { color: #494557; }
+.io-options a { color: #3c32ab; text-decoration: underline; text-underline-offset: 3px; }
+.io-comparison .button { background: var(--indigo); color: white; border-color: var(--indigo); }
+.io-comparison .button:hover { background: #4036ad; }
+@media (max-width: 850px) {
+  .io-options { grid-template-columns: 1fr; gap: 22px; }
 }
