@@ -802,3 +802,60 @@
   .dw-lockup > span { letter-spacing: 0.05em; }
   .dw h1 { font-size: 2.6rem; }
 }
+
+/* Dwellex audience pages */
+.dw a.dw-audience-link { color: #d6cdff; text-decoration: underline; text-underline-offset: 4px; }
+.dw-crumb, .dw-example-caption, .dw-example button { display: flex; gap: 10px; align-items: center; }
+.dw-crumb { font-size: 14px; color: var(--cream-muted); flex-wrap: wrap; }
+.dw-crumb a { color: var(--indigo); }
+.dw-crumb a:hover, .dw-audience .text-link:hover { text-decoration: underline; }
+.dw-audience .dw-hero-grid {
+  grid-template-columns: 1.15fr 1fr;
+  padding-block: clamp(44px, 5vw, 82px);
+  margin-bottom: 0;
+}
+.dw-audience h1 { font-size: clamp(40px, 5vw, 76px); text-wrap: balance; }
+.dw-audience .dw-intro p { margin-top: 24px; max-width: 54ch; }
+.dw-example {
+  background: white;
+  padding: clamp(18px, 2.5vw, 36px);
+  border: 1px solid #e1ddeb;
+  border-radius: 18px;
+  box-shadow: 0 18px 48px #21145010;
+}
+.dw-example-caption { color: var(--indigo); font-size: 14px; font-weight: 600; }
+.dw-example-caption span { margin-left: auto; padding: 4px 10px; background: #f2efff; border-radius: 20px; font-size: 12px; }
+.dw-example h2 { margin: 20px 0 6px; font-size: clamp(23px, 2.3vw, 32px); }
+.dw-example > p { color: var(--cream-muted); font-size: 14px; margin-bottom: 18px; }
+.dw-example button {
+  width: 100%;
+  justify-content: space-between;
+  background: white;
+  color: var(--cream-ink);
+  border: 1px solid #e1ddeb;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.dw-example button span { margin-left: auto; }
+.dw-example button:hover, .dw-example button[aria-pressed=true] { border-color: var(--indigo); background: #f5f3ff; color: var(--indigo); }
+.dw-next { margin-top: 14px; padding: 18px; border-radius: 10px; background: #211e48; color: white; font-size: 15px; }
+.dw-next strong { color: var(--teal); font-size: 13px; }
+.dw-next p { margin-top: 6px; min-height: 4.95em; }
+.dw-audience ~ .dw-workflow { scroll-margin-top: 72px; }
+.dw-audience ~ .dw-workflow h2 { max-width: 24ch; text-wrap: balance; }
+.dw-audience ~ .dw-workspace .dw-feature { padding-top: 0; grid-template-columns: 1fr 1.4fr; }
+.dw-audience ~ .dw-cta p { max-width: 64ch; }
+.dw-audience ~ .dw-cta button { flex-shrink: 0; }
+@media (max-width: 950px) {
+  .dw-audience .dw-hero-grid, .dw-audience ~ .dw-workspace .dw-feature { grid-template-columns: 100%; gap: 32px; }
+  .dw-audience h1 { font-size: clamp(36px, 7vw, 60px); }
+  .dw-audience .dw-intro p { max-width: 100%; }
+}
+@media (max-width: 520px) {
+  .dw-crumb { gap: 3px; font-size: 12px; }
+  .dw-example button { font-size: 13px; padding: 13px 8px; gap: 4px; }
+  .dw-audience .dw-intro .text-link { display: block; margin-left: 0; }
+}

@@ -90,6 +90,9 @@ Authoritative page: https://www.casecompass.io/dwellex
 
 [Eviction software comparison guide](https://blog.casecompass.io/posts/best-eviction-software-for-law-firms)
 
+- [Dwellex for eviction attorneys](https://www.casecompass.io/dwellex/eviction-attorneys) — Review requests, assign matters, prepare notices and organize hearing lists.
+- [Dwellex for property managers](https://www.casecompass.io/dwellex/property-managers) — Send documents to counsel and track eviction cases by property and unit.
+
 Dwellex is built for:
 - Landlord-tenant and eviction law firms, including high-volume bulk filers
 - Real estate litigation practices handling residential and commercial possession cases

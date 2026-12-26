@@ -5,7 +5,7 @@ import {
   dwellexBreadcrumbSchema,
   dwellexFaqSchema,
   dwellexSoftwareSchema,
-} from './dwellexContent'
+} from '../dwellexContent'
 
 const DWELLEX_PAGE_TITLE =
   'Eviction Software for Law Firms | Dwellex by Case Compass'
