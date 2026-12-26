@@ -508,6 +508,8 @@ export default function TorvanaPage() {
                 alt="Torvana"
                 width={600}
                 height={144}
+                loading="eager"
+                fetchPriority="high"
                 unoptimized
                 placeholder="empty"
                 style={{ width: 'auto', height: '200px' }}
@@ -651,7 +653,15 @@ export default function TorvanaPage() {
                 <div className="tv-browser-dots"><span /><span /><span /></div>
                 <div className="tv-browser-url"><span className="tv-browser-url-dot" />rochesterimageassociates.com</div>
               </div>
-              <img src="/images/torvana-intake-portal.png" alt="Branded patient intake portal — Rochester Image Associates" style={{ width: '100%', height: 'auto', display: 'block' }} />
+              <Image
+                src="/images/torvana-intake-portal.png"
+                alt="Branded patient intake portal — Rochester Image Associates"
+                width={3456}
+                height={1846}
+                sizes="(max-width: 640px) 100vw, 600px"
+                loading="lazy"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+              />
             </div>
           </div>
         </section>
