@@ -1,6 +1,6 @@
 import { faqSchemaFor } from '@/lib/faq'
 import type { Metadata } from 'next'
-import { TORVANA_ENTITY, TORVANA_URL, torvanaFaqs } from './torvanaContent'
+import { TORVANA_ENTITY, TORVANA_URL, torvanaFaqs } from '../torvanaContent'
 
 const title = 'Personal Injury Referral Software for Medical Practices | Torvana'
 const publisher = { '@id': 'https://www.casecompass.io/#organization' }

@@ -45,6 +45,10 @@ Torvana helps medical practices manage attorney referrals for personal injury ca
 
 Authoritative page: https://www.casecompass.io/torvana
 
+Specialty workflows:
+- [Torvana for imaging centers](https://www.casecompass.io/torvana/imaging-centers) — Exam intake, appointment confirmation, PACS and RIS coordination, and attorney access to records.
+- [Torvana for orthopedics](https://www.casecompass.io/torvana/orthopedics) — Multi-visit care, attorney updates, lien balances and settlement follow-up.
+
 Torvana is built for:
 - Medical imaging centers and radiology groups (MRI, CT, PET, X-ray, ultrasound)
 - Orthopedic practices

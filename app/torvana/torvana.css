@@ -156,6 +156,14 @@
 .tv-specialties > span { font-size: 12px; letter-spacing: 0.09em; line-height: 1.7; color: #898797; }
 .tv-specialties > div { font-family: Petrona, Georgia, serif; font-size: 22px; letter-spacing: -0.035em; color: #666375; }
 
+.tv-root .tv-specialties a {
+  color: var(--tv-indigo);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.tv-root .tv-specialties a:hover { text-decoration-thickness: 2px; }
+
 /* Workflow section */
 .tv-workflow-section { background: #201e40; color: white; padding: 74px 0 85px; overflow: hidden; }
 .tv-workflow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 110px; margin-top: 55px; align-items: center; }

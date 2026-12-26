@@ -1,5 +1,5 @@
 'use client'
-import './torvana.css'
+import '../torvana.css'
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -12,7 +12,7 @@ import DemoModal from '@/components/DemoModal'
 import { trackEvent } from '@/lib/analytics'
 import Footer from '@/components/Footer'
 import Nav from '@/components/nav/Nav'
-import { TORVANA_ENTITY, torvanaFaqs } from './torvanaContent'
+import { TORVANA_ENTITY, torvanaFaqs } from '../torvanaContent'
 
 const stages = [
   {
@@ -514,8 +514,8 @@ export default function TorvanaPage() {
         <div className="tv-shell">
           <div className="tv-specialties" aria-label="Built for specialty care: imaging centers, orthopedics, surgery centers, pain management, and spine clinics">
             <span>BUILT AROUND<br />SPECIALTY CARE</span>
-            <div>Imaging centers</div>
-            <div>Orthopedics</div>
+            <div><Link href="/torvana/imaging-centers">Imaging centers</Link></div>
+            <div><Link href="/torvana/orthopedics">Orthopedics</Link></div>
             <div>Surgery centers</div>
             <div>Pain management</div>
             <div>Spine clinics</div>
@@ -993,7 +993,7 @@ export default function TorvanaPage() {
         </div>
       )}
       </div>
-      <Footer />
+      <Footer onTorvanaDemo={openScheduler} />
     </>
   )
 }

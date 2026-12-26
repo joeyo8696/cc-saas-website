@@ -80,7 +80,7 @@ function taglineFor(pathname: string) {
   return 'Smart intake for plaintiff law firms.'
 }
 
-export default function Footer() {
+export default function Footer({ onTorvanaDemo }: { onTorvanaDemo?: () => void }) {
   const { openModal } = useDemoModal()
   const pathname = usePathname()
   return (
@@ -124,7 +124,7 @@ export default function Footer() {
                     ? <button
                         key={label}
                         type="button"
-                        onClick={openModal}
+                        onClick={onTorvanaDemo ?? openModal}
                         className="cc-footer-link"
                       >
                         {label}
