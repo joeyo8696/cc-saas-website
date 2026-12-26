@@ -24,6 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/intakeos', { changeFrequency: 'weekly', priority: 0.98 }),
     entry('/intakeos/rebrand', { changeFrequency: 'monthly', priority: 0.85 }),
     entry('/torvana', { changeFrequency: 'weekly', priority: 0.98 }),
+    entry('/torvana/imaging-centers'),
+    entry('/torvana/orthopedics'),
     entry('/dwellex', { changeFrequency: 'weekly', priority: 0.98 }),
 
     // Intake software comparisons
