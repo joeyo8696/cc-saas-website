@@ -107,3 +107,94 @@ export const orthopedics: Specialty = {
   ],
   demo: 'Walk through a sample orthopedic case with multiple visits, a medical lien and a pending settlement. See what the front desk, billing staff and referring firm can each access.',
 }
+
+export const surgery: Specialty = {
+  slug: 'surgery-centers',
+  label: 'Surgery centers',
+  title: 'Personal Injury Referral Software for Surgery Centers | Torvana',
+  description: 'Review attorney referrals, collect pre-op paperwork and confirm appointments. Track records and medical liens for ambulatory surgery centers with Torvana.',
+  audience: 'surgery centers',
+  lead: 'Torvana helps ambulatory surgery centers manage personal injury referrals from law firms. Your team can review the attorney’s notes, collect signed forms before arrival and confirm the appointment. The firm can check progress in its own portal.',
+  example: 'Surgery referral',
+  steps: [
+    {
+      title: 'Review the attorney’s referral',
+      detail: 'Open the referral to see the firm, patient details and case notes. Accept the referral to send the patient an intake link.',
+      update: 'Referral accepted · Intake link sent',
+    },
+    {
+      title: 'Collect pre-op paperwork',
+      detail: 'The patient enters their health history and signs forms on a phone. Staff can review the original answers before the visit.',
+      update: 'Intake complete · Forms signed',
+    },
+    {
+      title: 'Confirm the visit',
+      detail: 'Once your team sets the date, confirm the appointment in Torvana. The referring firm can see the confirmation without calling the center.',
+      update: 'Appointment confirmed · Tuesday, 8 AM',
+    },
+  ],
+  section: 'Which referrals still need a decision?',
+  rationale: 'A firm may ask whether you accepted a case while your scheduler is waiting for paperwork on another. Start with the referral queue to see which patient needs the next call.',
+  capabilities: [
+    { title: 'Separate new referrals from accepted cases', body: 'Switch between waiting, accepted and declined referrals. Read the attorney’s note alongside the patient’s details before responding.' },
+    { title: 'Check the paperwork before calling', body: 'For an accepted case, open the patient profile to review intake answers and signed forms. Follow up on missing details without asking the patient to start over.' },
+    { title: 'Give billing staff the case history', body: 'After the visit, staff can review charges, the referring firm and the medical lien together. As payments arrive, they can record them against the open balance.' },
+  ],
+  screenshot: {
+    src: '/images/torvana-referral-review.png', width: 1308, height: 810,
+    alt: 'Torvana referral queue with attorney notes, waiting referrals and controls to accept or decline each case',
+  },
+  faqs: [
+    { q: 'Does accepting a referral book a surgery date?', a: 'No. Accepting the referral starts patient intake. Your center manages the schedule and confirms the appointment separately. The attorney portal shows intake and appointment status separately.' },
+    { q: 'Can patients complete paperwork before arriving at our surgery center?', a: 'Yes. Patients open a browser link to enter their health history and sign forms and records authorizations. They do not need to install an app. Your clinical team still handles preoperative assessment and clearance.' },
+    { q: 'How can a law firm check on records after a procedure?', a: 'The referring firm can see when records for its case have been requested and retrieved. Once available, the firm can download the records packet, itemized bill and chronology through the portal.' },
+    { q: 'Can an ambulatory surgery center keep its existing EHR?', a: 'Yes. Torvana works alongside your electronic health record. During onboarding, Case Compass reviews your scheduling and EHR interfaces with you to identify which data can sync and which updates staff will enter.' },
+  ],
+  demo: 'Walk through a sample surgery referral. See what your coordinator reviews, which forms the patient receives and how the law firm sees the confirmed visit.',
+}
+
+export const pain: Specialty = {
+  slug: 'pain-management',
+  label: 'Pain management',
+  title: 'Personal Injury Referral Software for Pain Management | Torvana',
+  description: 'Coordinate repeat visits for personal injury patients in pain management. Track attorney referrals, reminders, patient replies and lien balances with Torvana.',
+  audience: 'pain management practices',
+  lead: 'Torvana helps pain management practices follow one attorney referral across multiple visits. Staff can see when a patient last came in, what they said about returning and how much remains on the case balance.',
+  example: 'Return visit',
+  steps: [
+    {
+      title: 'Review the last visit',
+      detail: 'Open the patient profile to check past appointments and messages. Use the follow-up interval your practice has set for this patient.',
+      update: 'Follow-up due · No appointment yet',
+    },
+    {
+      title: 'Send a reminder',
+      detail: 'Schedule a reminder by text, email or patient portal. When the patient replies, the front desk can read the conversation before calling.',
+      update: 'Patient replied · Requested a morning visit',
+    },
+    {
+      title: 'Confirm the return appointment',
+      detail: 'Choose a time with the patient and confirm the visit. The referring attorney can check the appointment status in the firm’s portal.',
+      update: 'Return visit confirmed · Friday, 9 AM',
+    },
+  ],
+  section: 'Did the patient reply to the last reminder?',
+  rationale: 'A patient may text back about a scheduling conflict while another staff member is working through the recall list. The next person who opens the conversation can see the reply and pick up where the exchange ended.',
+  capabilities: [
+    { title: 'Plan outreach between visits', body: 'Set a recall schedule for recurring care. Use timed reminders to reach patients who need to arrange another visit.' },
+    { title: 'Read the conversation before reaching out', body: 'Review texts, email, portal messages and phone notes together. If a patient asks for a different time, the scheduler can follow up with that request in mind.' },
+    { title: 'Track the balance as visits add up', body: 'Review charges by visit alongside payments, adjustments and lien status. When treatment ends, billing staff can find cases still awaiting settlement in the post-treatment queue.' },
+  ],
+  screenshot: {
+    src: '/images/torvana-communications.png', width: 1024, height: 631,
+    alt: 'Torvana communications inbox showing a patient’s text replies and an appointment confirmation in one conversation',
+  },
+  faqs: [
+    { q: 'Can Torvana follow one personal injury referral across several pain management visits?', a: 'Yes. Staff can open the patient profile to review the original intake, past appointments, messages and charges. They can use that history to coordinate the next visit with the patient.' },
+    { q: 'How does recall differ from an appointment reminder?', a: 'Recall prompts a patient to arrange a follow-up when it is due. An appointment reminder refers to a visit already on the calendar. Torvana supports both through scheduled patient outreach.' },
+    { q: 'What can the referring attorney see during ongoing care?', a: 'The firm can check intake progress, appointment confirmation, records requests and lien status for its own referrals. Other firms’ cases stay separate.' },
+    { q: 'How can billing staff track a letter of protection across repeat visits?', a: 'Staff can check the letter of protection or lien status alongside charges by visit, payments and adjustments. The case balance shows how much remains outstanding across those visits.' },
+    { q: 'Can we find cases that are still unpaid after the last visit?', a: 'Yes. The post-treatment queue shows cases awaiting settlement. Staff can sort by how long each case has been waiting and review its balance, lien and funder before following up.' },
+  ],
+  demo: 'Follow a patient from a recall reminder to a confirmed return visit. Then see how billing staff review charges across visits and track the remaining balance.',
+}
