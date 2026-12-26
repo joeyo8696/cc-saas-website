@@ -18,6 +18,8 @@ const panels: Record<Platform, {
   cta: string
   barLabel: string
   img: string
+  imgWidth: number
+  imgHeight: number
   imgAlt: string
   features: { n: string; h: string; p: string }[]
 }> = {
@@ -29,6 +31,8 @@ const panels: Record<Platform, {
     cta: 'Meet IntakeOS',
     barLabel: 'IntakeOS / Your intake workspace',
     img: '/images/intake.png',
+    imgWidth: 3452,
+    imgHeight: 1826,
     imgAlt: 'Actual IntakeOS inbox with lead and case-management controls',
     features: [
       { n: '01', h: 'Capture the conversation', p: 'Conversational intake, webforms and live transfer.' },
@@ -38,13 +42,15 @@ const panels: Record<Platform, {
   },
   torvana: {
     eyebrow: 'FROM REFERRAL TO SHARED VISIBILITY',
-    title: <>Less chasing.<br />More connected care.</>,
+    title: <>Less chasing. <br />More connected care.</>,
     body: 'Bring patient intake, appointments and records together. Keep referring firms informed without another status call.',
     href: '/torvana',
     cta: 'Meet Torvana',
-    barLabel: 'Torvana / Referring providers',
-    img: '/images/torvana-dashboard.png',
-    imgAlt: 'Actual Torvana referring-provider dashboard',
+    barLabel: 'Torvana / Referral review',
+    img: '/images/torvana-referral-review.png',
+    imgWidth: 1308,
+    imgHeight: 810,
+    imgAlt: 'Torvana referral review queue with attorney notes, Waypoint scores and options to accept or decline referrals',
     features: [
       { n: '01', h: 'Welcome the patient', p: 'Branded mobile intake, health history and consent.' },
       { n: '02', h: 'Coordinate the visit', p: 'Scheduling and recall around your practice.' },
@@ -59,6 +65,8 @@ const panels: Record<Platform, {
     cta: 'Meet Dwellex',
     barLabel: 'Dwellex / Batch notice review',
     img: '/images/dwellex-dashboard.png',
+    imgWidth: 3456,
+    imgHeight: 1846,
     imgAlt: 'Actual Dwellex batch notice review and document generation workspace',
     features: [
       { n: '01', h: 'Start with complete intake', p: 'Capture property, tenant and supporting documents.' },
@@ -197,7 +205,7 @@ export default function HomePageContent() {
               <div className="hp-screen-wrap">
                 <BrowserFrame url={panel.barLabel}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={panel.img} alt={panel.imgAlt} width={3452} height={1826} />
+                  <img src={panel.img} alt={panel.imgAlt} width={panel.imgWidth} height={panel.imgHeight} />
                 </BrowserFrame>
               </div>
               <div className="hp-feature-strip">
