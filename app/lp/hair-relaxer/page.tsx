@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: 'Case Compass',
     title: 'Hair Relaxer Lawsuit Intake Software | Case Compass',
     description: 'Qualify MDL 3060 uterine and ovarian cancer claims against L\'Oreal, Revlon, and Strength of Nature — product history, medical docs, Waypoint AI scoring.',
-    images: [{ url: '/images/cc-logo-white.png', width: 1200, height: 630, alt: 'Hair Relaxer Lawsuit Intake — Case Compass' }],
+    images: [{ url: '/images/case-compass-share.png', width: 1200, height: 630, alt: 'Hair Relaxer Lawsuit Intake — Case Compass' }],
   },
   twitter: {
     card: 'summary_large_image',

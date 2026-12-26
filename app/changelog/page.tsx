@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: 'Case Compass',
     title: 'Changelog | Case Compass',
     description: 'Release notes and product updates for Case Compass.',
-    images: [{ url: '/images/cc-logo-white.png', width: 1200, height: 630, alt: 'Case Compass Changelog' }],
+    images: [{ url: '/images/case-compass-share.png', width: 1200, height: 630, alt: 'Case Compass Changelog' }],
   },
   twitter: {
     card: 'summary_large_image',

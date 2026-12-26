@@ -1,7 +1,7 @@
 /** Visible FAQ and FAQPage JSON-LD share this list. */
 
 export const DWELLEX_META_DESCRIPTION =
-  'Eviction case management for landlord-tenant law firms and property managers. Batch state-specific notices like Pay or Quit, track court dates, cure periods and vacate deadlines, and pay per case, not per seat.'
+  'Manage evictions with Dwellex. Generate state-specific notices in batches, track court dates and deadlines, and sync cases with Clio.'
 
 export const dwellexFaqs: { question: string; answer: string }[] = [
   {

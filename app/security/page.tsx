@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: 'Case Compass',
     title: 'Security & Compliance | Case Compass',
     description: 'How Case Compass protects your law firm\'s data — AWS infrastructure, AES-256 encryption, role-based access controls, and data privacy.',
-    images: [{ url: '/images/cc-logo-white.png', width: 1200, height: 630, alt: 'Case Compass Security & Compliance' }],
+    images: [{ url: '/images/case-compass-share.png', width: 1200, height: 630, alt: 'Case Compass Security & Compliance' }],
   },
   twitter: {
     card: 'summary_large_image',

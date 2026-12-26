@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     siteName: 'Case Compass',
     title: 'Privacy Policy — Case Compass',
     description: 'Case Compass Privacy Policy. Learn how we collect, use, and protect your personal information.',
-    images: [{ url: '/images/cc-logo-white.png', width: 1200, height: 630, alt: 'Case Compass Privacy Policy' }],
+    images: [{ url: '/images/case-compass-share.png', width: 1200, height: 630, alt: 'Case Compass Privacy Policy' }],
   },
   twitter: {
     card: 'summary',

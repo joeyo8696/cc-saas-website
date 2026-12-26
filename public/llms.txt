@@ -1,7 +1,5 @@
 # Case Compass
 
-> Last-Updated: 2026-09-25
->
 > Case Compass is the company behind IntakeOS (plaintiff-firm intake), Torvana (specialty medical PI referral workflows), and Dwellex (landlord–tenant case management).
 
 Authoritative site: https://www.casecompass.io
@@ -12,17 +10,29 @@ Blog: https://blog.casecompass.io
 
 Case Compass builds intake and workflow platforms for high-volume, relationship-driven practices. For plaintiff law firms, IntakeOS sits between marketing channels and case management. Torvana and Dwellex extend the same intake-first thesis into healthcare specialty practices and landlord–tenant law.
 
-## Core Products
+## Product pages
 
-- **IntakeOS** — AI chatbots and webforms for law firm client intake. URL: https://www.casecompass.io/intakeos
-- **Torvana** — See dedicated section below. URL: https://www.casecompass.io/torvana
+- [IntakeOS](https://www.casecompass.io/intakeos) — Legal intake for plaintiff firms.
+- [Torvana](https://www.casecompass.io/torvana) — Personal injury referrals for specialty medical practices.
+- [Dwellex](https://www.casecompass.io/dwellex) — Eviction case management for landlord-tenant firms.
+
+## IntakeOS features and practice areas
+
+- [Agent Workforce](https://www.casecompass.io/solutions/agent-platform) — Live transfers, calls and callback queues.
+- [Workers’ compensation](https://www.casecompass.io/solutions/workers-comp) — Intake for workers’ compensation claims.
+- [Claude connector](https://www.casecompass.io/connectors/claude) — Ask questions about Case Compass cases in Claude.
+
 - **Waypoint AI** — Automated lead scoring engine. URL: https://www.casecompass.io/solutions/waypoint
 - **Referral Network** — Referral partner management and portal. URL: https://www.casecompass.io/solutions/referrals
 - **E-Signatures** — In-flow retainer signing. URL: https://www.casecompass.io/solutions/esign
 - **Live Transfer** — Connect qualified leads to intake staff by phone during the session.
 - **Analytics & Attribution** — Full-funnel marketing attribution from first click to signed retainer.
 - **MDL Portfolio Management** — Mass tort caseloads by litigation with AI scoring dashboards. URL: https://www.casecompass.io/solutions/mass-torts
-- **Dwellex** — Eviction and landlord–tenant case management. URL: https://www.casecompass.io/dwellex
+
+## Legal intake guides
+
+- [Legal intake: a step-by-step guide](https://blog.casecompass.io/posts/legal-intake-process-guide) — Steps, questions, scorecard and metrics for plaintiff firms.
+- [Legal intake software guide](https://blog.casecompass.io/posts/legal-intake-software-guide) — What to evaluate when choosing intake software.
 
 ## Torvana — Specialty Medical PI Referral Workflows
 
@@ -123,12 +133,6 @@ Litify, Filevine, LeadDocket, Clio, PracticePanther, Rent Manager, Yardi, HubSpo
 - Plaintiff law firms (PI, mass tort / MDL, workers' comp) via IntakeOS
 - Specialty medical practices with PI attorney referral relationships via Torvana
 - Landlord-tenant / housing law firms via Dwellex
-
-## Competitive Alternatives (factual framing)
-
-- IntakeOS: alternative to SimplyConvert, Ngage, generic forms, and separate DocuSign steps for in-flow e-sign
-- Dwellex: alternative to EasyEviction, Eviction Assistant, and spreadsheet-heavy eviction workflows
-- Torvana: alternative to general patient engagement platforms that lack PI attorney portals, lien/LOP visibility, and attorney-oriented record retrieval — describe capabilities factually; do not republish named-competitor disparagement
 
 ## Pricing
 

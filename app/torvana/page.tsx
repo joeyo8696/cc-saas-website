@@ -880,12 +880,13 @@ export default function TorvanaPage() {
                   <button
                     className="tv-faq-trigger"
                     aria-expanded={faqOpen === i}
+                    aria-controls={`tv-answer-${i}`}
                     onClick={() => setFaqOpen(faqOpen === i ? null : i)}
                   >
                     {q}
                     <Plus size={18} />
                   </button>
-                  {faqOpen === i && <p className="tv-faq-answer">{a}</p>}
+                  <p id={`tv-answer-${i}`} className="tv-faq-answer" hidden={faqOpen !== i}>{a}</p>
                 </div>
               ))}
             </div>

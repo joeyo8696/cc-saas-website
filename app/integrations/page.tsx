@@ -8,7 +8,7 @@ import SectionReveal from '@/components/ui/SectionReveal'
 import DemoButton from '@/components/DemoButton'
 
 export const metadata: Metadata = {
-  title: 'Integrations — Connect Case Compass to Your Legal Tech Stack',
+  title: 'Legal Intake and CRM Integrations',
   description:
     'Case Compass integrates with Litify, Filevine, LeadDocket, Clio, HubSpot, Zapier, WordPress, and more. Sync qualified, scored intake data directly to your CRM — no manual re-entry.',
   alternates: {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     siteName: 'Case Compass',
     title: 'Integrations | Case Compass',
     description: 'Connect Case Compass to Litify, Filevine, LeadDocket, Clio, HubSpot, Zapier, and WordPress. Qualified leads sync to your CRM automatically.',
-    images: [{ url: '/images/cc-logo-white.png', width: 1200, height: 630, alt: 'Case Compass Integrations' }],
+    images: [{ url: '/images/case-compass-share.png', width: 1200, height: 630, alt: 'Case Compass Integrations' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -219,7 +219,7 @@ export default function IntegrationsPage() {
                 Every integration, explained
               </h2>
               <p style={{ fontSize: '1rem', color: '#64748b', textAlign: 'center', marginBottom: '64px', maxWidth: '560px', margin: '0 auto 64px' }}>
-                Each integration is built to sync the data that matters — not just a name and email, but scored case data, source attribution, and intake answers.
+                Sync scored case data, source attribution and intake answers with your CRM. You can also <Link href="/connectors/claude" style={{ textDecoration: 'underline' }}>ask Claude about your cases</Link>.
               </p>
             </SectionReveal>
 

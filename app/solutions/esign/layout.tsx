@@ -1,7 +1,9 @@
+import { faqSchemaFor } from '@/lib/faq'
+import { faqs } from './faqs'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'E-Signatures in Legal Intake — Close Retainers in the Same Session',
+  title: 'E-Signatures for Legal Retainers',
   description:
     'Case Compass lets clients sign retainer agreements, authorization forms, and multi-document packages during the intake session — no redirect, no DocuSign handoff, no drop-off. E-signatures built for plaintiff law firms.',
   keywords: [
@@ -31,8 +33,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/images/intake.png',
-        width: 1200,
-        height: 630,
+        width: 3452,
+        height: 1826,
         alt: 'E-Signatures in Legal Intake',
       },
     ],
@@ -45,67 +47,14 @@ export const metadata: Metadata = {
   },
 }
 
-const esignFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Can clients sign retainers during the intake session?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Case Compass includes in-flow e-signature collection as a native step in the intake process. After a claimant completes the intake questions, they are presented with the retainer or authorization form to sign — without leaving the intake session or being redirected to a separate tool. This eliminates a major source of drop-off in the traditional intake funnel.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does Case Compass support multi-document signing?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. A single eSign step in the intake flow can include multiple documents — for example, a retainer agreement plus a medical authorization form. Clients sign all documents in one session, which is particularly useful for multi-document retainer packages common in personal injury and mass tort cases.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What happens if a client does not sign during intake?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Case Compass sends automated SMS reminders to claimants with outstanding signature requests. You can configure reminder frequency and timing from the dashboard. The system tracks which leads have pending signatures so your intake team can follow up without manual monitoring.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can clients download their signed documents?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Once a client has signed, their completed documents are available for download directly from the client portal. Signed documents are also automatically attached to the completion notification emails sent to your team.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is e-signature in Case Compass legally binding?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Case Compass e-signatures comply with the ESIGN Act and UETA, which establish the legal validity of electronic signatures in the United States. Signed documents include an audit trail with timestamp, IP address, and signer identity information.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does Case Compass replace DocuSign or Adobe Sign?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'For intake retainer signing, yes. Case Compass eliminates the need to route claimants through a separate e-signature tool after intake — the signing step is embedded directly in the intake flow. This closes the gap between intake completion and retainer signature, which is where most law firms lose clients.',
-      },
-    },
-  ],
-}
+const esignFaqSchema = faqSchemaFor(faqs)
 
 const esignBreadcrumb = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.casecompass.io' },
-    { '@type': 'ListItem', position: 2, name: 'Solutions', item: 'https://www.casecompass.io/solutions' },
+    { '@type': 'ListItem', position: 2, name: 'IntakeOS', item: 'https://www.casecompass.io/intakeos' },
     { '@type': 'ListItem', position: 3, name: 'E-Signatures in Legal Intake', item: 'https://www.casecompass.io/solutions/esign' },
   ],
 }

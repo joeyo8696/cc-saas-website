@@ -12,14 +12,14 @@ export const metadata: Metadata = {
     description:
       'Same product, same team, same login. What changed is the name on the door — and what that name makes room for.',
     url: 'https://www.casecompass.io/intakeos/rebrand',
-    images: [{ url: '/images/intakeos-logo.png', width: 774, height: 144, alt: 'IntakeOS' }],
+    images: [{ url: '/images/intakeos-share.png', width: 1200, height: 630, alt: 'IntakeOS' }],
   },
   twitter: {
     card: 'summary',
     title: 'Case Compass intake is now IntakeOS',
     description:
       'Same product, same team, same login. Case Compass intake is now IntakeOS.',
-    images: ['/images/intakeos-logo.png'],
+    images: ['/images/intakeos-share.png'],
   },
 }
 

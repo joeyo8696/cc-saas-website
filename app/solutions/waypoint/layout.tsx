@@ -1,3 +1,5 @@
+import { faqSchemaFor } from '@/lib/faq'
+import { faqs } from './faqs'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -31,8 +33,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/images/waypoint-criteria-list.png',
-        width: 1200,
-        height: 630,
+        width: 3456,
+        height: 1840,
         alt: 'Waypoint AI Intake Scoring',
       },
     ],
@@ -45,59 +47,14 @@ export const metadata: Metadata = {
   },
 }
 
-const waypointFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'How does Waypoint score leads?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Waypoint uses your firm's custom criteria to evaluate each intake submission across multiple dimensions: case value, liability strength, evidence quality, urgency, and any red flags you define. It returns a structured score the moment intake is complete — before your team opens the file.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: "Can I customize Waypoint's scoring criteria for my practice area?",
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Yes. Waypoint is fully customizable per practice area. You define what a strong case looks like for mass tort, workers' comp, personal injury, or any other area. Pre-built criteria sets are also available for Depo-Provera, Roblox, and other active mass torts.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How does Waypoint compare to manual intake review?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Manual intake review introduces variance — different staff members evaluate cases differently, leading to inconsistent decisions. Waypoint applies the same documented, defensible evaluation standard to every intake, every time. It also scales infinitely: it evaluates as many intakes simultaneously as your firm receives, with zero delay.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does Waypoint store my client data or use it to train AI models?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "No. Waypoint uses a Bring Your Own Key (BYOK) model — it operates using your firm's own OpenAI API key. Your data never touches a shared model and is never used to train anyone else's AI. Your client information stays yours.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What practice areas does Waypoint support?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Waypoint supports any plaintiff practice area. It is currently used for mass tort, workers\' compensation, personal injury, and landlord-tenant law. Custom criteria can be built for any case type in minutes.',
-      },
-    },
-  ],
-}
+const waypointFaqSchema = faqSchemaFor(faqs)
 
 const waypointBreadcrumb = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.casecompass.io' },
-    { '@type': 'ListItem', position: 2, name: 'Solutions', item: 'https://www.casecompass.io/solutions' },
+    { '@type': 'ListItem', position: 2, name: 'IntakeOS', item: 'https://www.casecompass.io/intakeos' },
     { '@type': 'ListItem', position: 3, name: 'Waypoint AI Lead Scoring', item: 'https://www.casecompass.io/solutions/waypoint' },
   ],
 }

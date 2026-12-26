@@ -7,7 +7,7 @@ import {
 } from './dwellexContent'
 
 const DWELLEX_PAGE_TITLE =
-  'Dwellex | Eviction Software for Law Firms | Landlord-Tenant Case Management'
+  'Dwellex | Eviction Case Management for Law Firms'
 
 const dwellexWebPageSchema = {
   '@context': 'https://schema.org',
@@ -49,8 +49,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/images/dwellex-dashboard.png',
-        width: 1200,
-        height: 630,
+        width: 3456,
+        height: 1846,
         alt: 'Dwellex eviction software for landlord-tenant law firms',
       },
     ],
