@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
@@ -88,9 +87,7 @@ const platformLinks = {
   ],
 }
 
-export default function Nav() {
-  const pathname = usePathname()
-  const isTorvana = pathname === '/torvana'
+export default function Nav({ onTorvanaDemo }: { onTorvanaDemo?: () => void }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -281,14 +278,14 @@ export default function Nav() {
             <Phone size={15} strokeWidth={2.5} aria-hidden="true" />
             {PHONE_DISPLAY}
           </a>
-          {isTorvana ? (
+          {onTorvanaDemo ? (
             <button
-              onClick={() => window.dispatchEvent(new CustomEvent('torvana:open-modal'))}
+              onClick={onTorvanaDemo}
               style={{ padding: '9px 22px', fontSize: '0.83rem', letterSpacing: '0.02em', display: 'inline-flex', alignItems: 'center', gap: '8px', borderRadius: '8px', fontFamily: 'var(--font-display)', fontWeight: 700, cursor: 'pointer', border: 'none', background: 'linear-gradient(135deg, #504ce2, #8b87f0)', color: '#fff', boxShadow: '0 8px 24px rgba(80,76,226,0.35)', transition: 'all 0.3s cubic-bezier(0.16,1,0.3,1)' }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)' }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = 'translateY(0)' }}
             >
-              Let&apos;s talk
+              Book a demo
             </button>
           ) : (
             <DemoButton style={{ padding: '9px 22px', fontSize: '0.83rem', letterSpacing: '0.02em' }}>
@@ -401,13 +398,13 @@ export default function Nav() {
           </a>
 
           <div className="cc-mobile-drawer-cta">
-            {isTorvana ? (
+            {onTorvanaDemo ? (
               <button
                 type="button"
                 className="cc-mobile-drawer-cta-btn"
-                onClick={() => { closeMobile(); window.dispatchEvent(new CustomEvent('torvana:open-modal')) }}
+                onClick={() => { closeMobile(); onTorvanaDemo() }}
               >
-                Let&apos;s talk
+                Book a demo
               </button>
             ) : (
               <DemoButton style={{ width: '100%', padding: '14px', fontSize: '1rem', textAlign: 'center', justifyContent: 'center' }}>

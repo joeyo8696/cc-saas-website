@@ -12,7 +12,6 @@ import DemoModal from '@/components/DemoModal'
 import { trackEvent } from '@/lib/analytics'
 import Footer from '@/components/Footer'
 import Nav from '@/components/nav/Nav'
-import AnnouncementBanner from '@/components/AnnouncementBanner'
 import { TORVANA_ENTITY, torvanaFaqs } from './torvanaContent'
 
 const stages = [
@@ -215,9 +214,9 @@ const featureGroups: { eyebrow: string; title: string; intro: string; features: 
     ],
   },
   {
-    eyebrow: 'Know the money',
-    title: 'Charged, paid, advanced and still owed.',
-    intro: 'Finance lives on each case and rolls up into reports you can send to funders and finance leads.',
+    eyebrow: 'Case finances',
+    title: 'Track medical liens, funding and settlements.',
+    intro: 'Review charges, advances and outstanding balances for each case. Compare collections across locations and share selected reports with funders.',
     features: [
       {
         label: 'Case finance',
@@ -275,7 +274,7 @@ const featureGroups: { eyebrow: string; title: string; intro: string; features: 
   },
   {
     eyebrow: 'Keep partners in the loop',
-    title: 'Funders and attorneys see what you choose to show them.',
+    title: 'Attorney and funder portals with separate access.',
     intro: 'Each partner gets their own login and their own view, so updates stop going through your front desk.',
     features: [
       {
@@ -320,22 +319,6 @@ const featureGroups: { eyebrow: string; title: string; intro: string; features: 
     ],
   },
 ]
-
-function Brand({ white = false }: { white?: boolean }) {
-  return (
-    <a className="tv-brand" href="#top" aria-label="Torvana home">
-      <Image
-        src="/images/Torvana-Illustrator-Master.svg"
-        alt="Torvana — Powered by Case Compass"
-        width={200}
-        height={48}
-        unoptimized
-        placeholder="empty"
-        style={{ width: 'auto', height: white ? '36px' : '40px', filter: white ? 'brightness(0) invert(1)' : 'none' }}
-      />
-    </a>
-  )
-}
 
 function ReferralDemo() {
   const [stage, setStage] = useState(0)
@@ -430,11 +413,17 @@ export default function TorvanaPage() {
   const [faqOpen, setFaqOpen] = useState<number | null>(null)
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null)
 
-  useEffect(() => {
-    const handler = () => setModalOpen(true)
-    window.addEventListener('torvana:open-modal', handler)
-    return () => window.removeEventListener('torvana:open-modal', handler)
-  }, [])
+  const openScheduler = () => setShowScheduler(true)
+  const actions = (
+    <div className="tv-actions">
+      <button type="button" className="tv-btn-primary" onClick={openScheduler}>
+        Book a Torvana demo <ArrowUpRight size={17} aria-hidden />
+      </button>
+      <button type="button" className="tv-btn-outline" onClick={() => setModalOpen(true)}>
+        Download workflow brief <FileText size={17} aria-hidden />
+      </button>
+    </div>
+  )
 
   useEffect(() => {
     if (compareMode !== 'connected') return
@@ -489,10 +478,7 @@ export default function TorvanaPage() {
 
   return (
     <>
-      <div style={{ position: 'sticky', top: 0, zIndex: 200 }}>
-        <AnnouncementBanner />
-        <Nav />
-      </div>
+      <Nav onTorvanaDemo={openScheduler} />
       <div className="tv-root">
       <a className="tv-skip" href="#main">Skip to content</a>
 
@@ -501,42 +487,24 @@ export default function TorvanaPage() {
         {/* Hero */}
         <div className="tv-hero-section">
         <section className="tv-hero tv-shell" id="top">
-          <div className="tv-hero-copy" style={{ alignSelf: 'flex-start', paddingTop: '8px' }}>
-            <div style={{ marginBottom: '16px', marginTop: '-40px' }}>
-              <Image
-                src="/images/Torvana-Illustrator-Master.svg"
-                alt="Torvana"
-                width={600}
-                height={144}
-                loading="eager"
-                fetchPriority="high"
-                unoptimized
-                placeholder="empty"
-                style={{ width: 'auto', height: '200px' }}
-              />
-            </div>
-            
-            <h1>The referral moves.<br /><em>Everyone knows.</em></h1>
-            <p className="tv-hero-lede tv-entity">
-              {TORVANA_ENTITY}
-            </p>
-            <p className="tv-hero-lede" style={{ marginTop: '12px', fontSize: '15px', color: '#7a768f' }}>
-              Connect patients, your practice, the attorneys who refer to you, and the funders who advance their care — imaging centers, orthopedics, surgery centers, and pain management in the PI referral loop.
-            </p>
-            <div className="tv-hero-actions">
-              <button className="tv-btn-primary" onClick={() => setModalOpen(true)}>
-                Let&apos;s talk about your practice <ArrowUpRight size={19} />
-              </button>
-              <a className="tv-text-link" href="#workflow">
-                Follow a referral <ArrowRight size={17} />
-              </a>
-            </div>
-            <div className="tv-hero-proof">
-              <LockKeyhole size={14} />
-              <span>HIPAA-compliant workflows</span>
-              <b>·</b>
-              <span>Alongside your existing systems</span>
-            </div>
+          <div className="tv-hero-copy">
+            <Image
+              className="tv-hero-logo"
+              src="/images/Torvana-Illustrator-Master.svg"
+              alt="Torvana"
+              width={260}
+              height={130}
+              loading="eager"
+              fetchPriority="high"
+              unoptimized
+            />
+            <h1>Personal injury referral software <em>for medical practices</em></h1>
+            <p className="tv-hero-lede tv-entity">{TORVANA_ENTITY}</p>
+            <p className="tv-hero-detail">Keep your PACS, RIS or EHR. Give attorneys and funders access to the updates you choose to share.</p>
+            {actions}
+            <a className="tv-text-link" href="#workflow">
+              Follow an imaging referral <ArrowRight size={17} aria-hidden />
+            </a>
           </div>
           <ReferralDemo />
         </section>
@@ -563,8 +531,8 @@ export default function TorvanaPage() {
             </div>
             <div className="tv-workflow-grid">
               <div>
-                <h2>A status update<br />shouldn&apos;t take<br /><em>a phone call.</em></h2>
-                <p>When information stops, everyone starts chasing. Torvana turns the handoff into a shared, visible next step.</p>
+                <h2>Track an MRI referral <em>from intake to records</em></h2>
+                <p>A law firm refers a patient for an MRI. The patient completes intake on their phone, the imaging center confirms the visit and the attorney checks the portal for records. Each firm sees only its own referrals.</p>
                 <div className="tv-compare-tabs">
                   <div className="tv-tab-list" role="tablist">
                     <button
@@ -710,7 +678,7 @@ export default function TorvanaPage() {
             <span className="tv-section-aside">Eight modules. One connected workflow.</span>
           </div>
           <div className="tv-section-heading">
-            <h2>Every step has<br /><em>somewhere to go.</em></h2>
+            <h2>Patient intake, scheduling <em>and medical records</em></h2>
             <p>From intake to chronology, each completed task moves the next one forward.</p>
           </div>
           <div className="tv-module-tabs">
@@ -890,8 +858,8 @@ export default function TorvanaPage() {
           <div className="tv-faq-grid">
             <div className="tv-faq-grid-aside">
               <span className="tv-eyebrow" style={{ marginBottom: '20px' }}><span />Common questions</span>
-              <h2>Everything you<br /><em>want to know.</em></h2>
-              <p>Straight answers about how Torvana works, who it&apos;s built for, and what implementation actually looks like.</p>
+              <h2>Torvana <em>FAQs</em></h2>
+              <p>Find out how referrals, portal access and integration with your practice systems work.</p>
             </div>
             <div className="tv-faq-list">
               {torvanaFaqs.map(({ q, a }, i) => (
@@ -916,22 +884,10 @@ export default function TorvanaPage() {
         <section className="tv-contact tv-shell" id="contact">
           <span className="tv-eyebrow">LET&apos;S LOOK AT YOUR WORKFLOW</span>
           <div>
-            <h2>Less chasing.<br /><em>More moving forward.</em></h2>
+            <h2>Follow a referral <em>through settlement.</em></h2>
             <div>
-              <p>Bring your referral volume, your current systems and the handoffs that slow your team down. We&apos;ll start there.</p>
-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center' }}>
-                <button className="tv-btn-primary" onClick={() => setModalOpen(true)}>
-                  Let&apos;s talk about your practice <ArrowUpRight size={19} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowScheduler(true)}
-                  className="tv-btn-outline"
-                >
-                  Book a demo <ArrowUpRight size={17} />
-                </button>
-              </div>
-              <small>A conversation built around your practice.</small>
+              <p>Tell us your specialty and the systems you use. We’ll walk through a sample case from the first referral to the final balance.</p>
+              {actions}
             </div>
           </div>
         </section>
@@ -1004,8 +960,8 @@ export default function TorvanaPage() {
             ) : (
               <>
                 <span className="tv-eyebrow">YOUR PRACTICE, IN FOCUS</span>
-                <h2 className="tv-modal-title" id="tv-modal-title">Start with the handoffs.</h2>
-                <p className="tv-modal-desc">Prepare a short brief for your Torvana walkthrough. We&apos;ll follow up after you download.</p>
+                <h2 className="tv-modal-title" id="tv-modal-title">Get the Torvana workflow brief</h2>
+                <p className="tv-modal-desc">Download the PDF to share with your team. We’ll contact you about your practice’s referral workflow.</p>
                 <label>
                   Your name
                   <input value={contactName} onChange={e => setContactName(e.target.value)} placeholder="First and last name" />
@@ -1028,7 +984,7 @@ export default function TorvanaPage() {
                 </label>
                 {submitError && <p style={{ color: '#dc2626', fontSize: '13px', margin: '0 0 8px' }}>{submitError}</p>}
                 <button className="tv-btn-primary" onClick={download} disabled={submitting}>
-                  {submitting ? 'Sending…' : 'Download walkthrough brief'} {!submitting && <ArrowRight size={17} />}
+                  {submitting ? 'Sending…' : 'Download workflow brief'} {!submitting && <ArrowRight size={17} />}
                 </button>
                 <output className="tv-modal-note">Please leave out patient names and case details.</output>
               </>

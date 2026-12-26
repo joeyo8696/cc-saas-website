@@ -39,9 +39,9 @@ Case Compass builds intake and workflow platforms for high-volume, relationship-
 - [Legal intake: a step-by-step guide](https://blog.casecompass.io/posts/legal-intake-process-guide) — Steps, questions, scorecard and metrics for plaintiff firms.
 - [Legal intake software guide](https://blog.casecompass.io/posts/legal-intake-software-guide) — What to evaluate when choosing intake software.
 
-## Torvana — Specialty Medical PI Referral Workflows
+## Torvana — Personal injury referral software for medical practices
 
-Torvana is a HIPAA-compliant intake, scheduling, and referral workflow platform for specialty medical practices with personal injury attorney referral relationships.
+Torvana helps medical practices manage attorney referrals for personal injury cases. Track patient intake, appointments, records, liens and settlements in one place.
 
 Authoritative page: https://www.casecompass.io/torvana
 
@@ -64,10 +64,8 @@ What Torvana does:
 - Medical lien and letter of protection (LOP) case visibility for referring counsel
 - Runs alongside existing PACS, RIS, or EHR systems — it does not replace them
 
-Positioning (factual, not competitor-named):
-- Compete on multi-specialty + PI-attorney-specific workflows (portal, lien/LOP visibility, record retrieval for attorney referrals)
-- Distinct from general patient engagement platforms that are specialty-agnostic
-- Distinct from radiology-only tools that are not built around PI attorney referral relationships across specialties
+Your practice manages its existing attorney relationships through its own branded portal. Torvana is not a referral marketplace.
+Integration with a practice’s PACS, RIS or EHR depends on its setup and is scoped during onboarding.
 
 Primary topics Torvana pages answer:
 - personal injury referral software for medical practices
@@ -157,7 +155,7 @@ Dwellex: see Dwellex section above
 ## Frequently Asked Questions
 
 **What is Torvana?**
-Torvana is a HIPAA-compliant intake, scheduling, and referral workflow platform for specialty medical practices with personal injury attorney referral relationships. https://www.casecompass.io/torvana
+Torvana helps medical practices manage attorney referrals for personal injury cases. Track patient intake, appointments, records, liens and settlements in one place. https://www.casecompass.io/torvana
 
 **Does Torvana replace PACS, RIS, or EHR?**
 No. Torvana runs alongside existing systems and adds the intake, scheduling, and referral layer on top.

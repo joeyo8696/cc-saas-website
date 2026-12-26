@@ -1,6 +1,6 @@
 /** Canonical Torvana entity definition — keep identical across site, schema, and llms.txt */
 export const TORVANA_ENTITY =
-  'Torvana is a HIPAA-compliant intake, scheduling, and referral workflow platform for specialty medical practices with personal injury attorney referral relationships.'
+  'Torvana helps medical practices manage attorney referrals for personal injury cases. Track patient intake, appointments, records, liens and settlements in one place.'
 
 export const TORVANA_URL = 'https://www.casecompass.io/torvana'
 
@@ -10,11 +10,23 @@ export type TorvanaFaqItem = { q: string; a: string }
 export const torvanaFaqs: TorvanaFaqItem[] = [
   {
     q: 'What is Torvana?',
-    a: `${TORVANA_ENTITY} It is built for imaging centers, surgery centers, orthopedic practices, and pain management practices — covering patient intake, appointment scheduling, automated recall, HIPAA authorization, medical record retrieval, AI medical chronologies, a referring-attorney portal, referral review, funder portals, and finance reporting. Torvana runs alongside your existing PACS, RIS, or EHR.`,
+    a: `${TORVANA_ENTITY} Case Compass built Torvana for imaging centers, orthopedic practices, surgery centers, pain management practices and spine clinics.`,
+  },
+  {
+    q: 'How can our practice track personal injury referrals from multiple law firms?',
+    a: 'Your staff can review incoming referrals, see which patients still need to complete intake or schedule a visit, and check the status of medical records. Each referring firm can follow its own cases in the attorney portal.',
+  },
+  {
+    q: 'Can we track medical liens and letters of protection through settlement?',
+    a: 'Yes. Torvana shows lien and letter of protection (LOP) status alongside case finances. Staff can review charges, adjustments, funding advances and outstanding balances, then compare settlements and payments by location.',
+  },
+  {
+    q: 'Is Torvana a referral marketplace?',
+    a: 'No. Your practice uses a branded portal to manage referrals from the law firms you already work with. You control what each attorney and funder can see.',
   },
   {
     q: 'Is Torvana built for medical imaging centers?',
-    a: 'Yes. Torvana supports outpatient and diagnostic imaging centers — including MRI, CT, PET, X-ray, ultrasound, and multi-modality radiology groups — that receive meaningful volume from personal injury attorney referrals. Exam-type intake, implant screening, body-region capture, PACS/RIS-adjacent workflows, and attorney-facing case status are designed around imaging operations. The same platform also serves other specialty practices in the PI referral loop.',
+    a: 'Yes. An imaging center can collect exam and body region details, request patient authorization and confirm the appointment. The referring attorney can check the appointment and records status in the portal. Your team keeps its existing PACS or RIS.',
   },
   {
     q: 'Who else is Torvana built for besides imaging?',
