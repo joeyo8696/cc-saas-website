@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /demos
 
 Sitemap: https://www.casecompass.io/sitemap.xml
 Sitemap: https://blog.casecompass.io/sitemap.xml
