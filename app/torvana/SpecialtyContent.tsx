@@ -24,7 +24,7 @@ export default function SpecialtyContent({ guide, other }: Props) {
 
   return (
     <>
-      <Nav onTorvanaDemo={book} />
+      <Nav onDemo={book} />
       <main id="main" className={s.page}>
         <div className={s.hero}>
           <div className={s.wrap}>
@@ -93,7 +93,7 @@ export default function SpecialtyContent({ guide, other }: Props) {
           </div>
         </section>
       </main>
-      <Footer onTorvanaDemo={book} />
+      <Footer onDemo={book} />
       <DemoModal product="torvana" isOpen={open} onClose={() => setOpen(false)} />
     </>
   )

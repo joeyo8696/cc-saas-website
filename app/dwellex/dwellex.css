@@ -230,6 +230,7 @@
   border-bottom-color: var(--dw-purple);
   font-weight: 600;
 }
+.dw-feature[hidden] { display: none; }
 .dw-feature {
   display: grid;
   grid-template-columns: 0.8fr 1.6fr;
@@ -710,7 +711,13 @@
 .dw-faq { padding: 80px 0; background: var(--cream); color: var(--dw-ink); }
 .dw-faq-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 80px; }
 .dw-faq details { border-bottom: 1px solid #d8d2dd; padding: 22px 0; }
-.dw-faq details:first-child { padding-top: 0; }
+.dw-faq-intro { align-self: start; }
+.dw-faq-intro a { display: inline-block; margin-top: 24px; color: var(--indigo); text-decoration: underline; text-underline-offset: 4px; }
+.dw-faq-group + .dw-faq-group { margin-top: 42px; }
+.dw-faq-group h3 { font-size: 1.5rem; color: var(--indigo); }
+@media (min-width: 901px) {
+  .dw-faq-intro { position: sticky; top: 100px; }
+}
 .dw-faq summary {
   font-size: 1.0625rem;
   cursor: pointer;

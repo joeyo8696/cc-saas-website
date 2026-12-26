@@ -478,7 +478,7 @@ export default function TorvanaPage() {
 
   return (
     <>
-      <Nav onTorvanaDemo={openScheduler} />
+      <Nav onDemo={openScheduler} />
       <div className="tv-root">
       <a className="tv-skip" href="#main">Skip to content</a>
 
@@ -993,7 +993,7 @@ export default function TorvanaPage() {
         </div>
       )}
       </div>
-      <Footer onTorvanaDemo={openScheduler} />
+      <Footer onDemo={openScheduler} />
     </>
   )
 }

@@ -70,8 +70,12 @@ const socialLinks = [
   },
 ]
 
+function isDwellex(pathname: string) {
+  return pathname === '/dwellex' || pathname.startsWith('/dwellex/')
+}
+
 function taglineFor(pathname: string) {
-  if (pathname === '/dwellex' || pathname.startsWith('/dwellex/')) {
+  if (isDwellex(pathname)) {
     return 'Case management for landlord-tenant and eviction practices.'
   }
   if (pathname === '/torvana' || pathname.startsWith('/torvana/')) {
@@ -80,7 +84,7 @@ function taglineFor(pathname: string) {
   return 'Smart intake for plaintiff law firms.'
 }
 
-export default function Footer({ onTorvanaDemo }: { onTorvanaDemo?: () => void }) {
+export default function Footer({ onDemo }: { onDemo?: () => void }) {
   const { openModal } = useDemoModal()
   const pathname = usePathname()
   return (
@@ -124,7 +128,7 @@ export default function Footer({ onTorvanaDemo }: { onTorvanaDemo?: () => void }
                     ? <button
                         key={label}
                         type="button"
-                        onClick={onTorvanaDemo ?? openModal}
+                        onClick={onDemo ?? openModal}
                         className="cc-footer-link"
                       >
                         {label}
@@ -147,7 +151,9 @@ export default function Footer({ onTorvanaDemo }: { onTorvanaDemo?: () => void }
             © {new Date().getFullYear()} Case Compass · Your Legal Team&apos;s True North
           </p>
           <p className="cc-footer-meta">
-            Smart Intake · Waypoint AI · Referral Network · E-Signatures
+            {isDwellex(pathname)
+              ? 'Eviction intake · Batch notices · Court dates · Client portal'
+              : 'Smart Intake · Waypoint AI · Referral Network · E-Signatures'}
           </p>
         </div>
       </div>

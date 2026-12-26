@@ -87,7 +87,7 @@ const platformLinks = {
   ],
 }
 
-export default function Nav({ onTorvanaDemo }: { onTorvanaDemo?: () => void }) {
+export default function Nav({ onDemo }: { onDemo?: (location: 'nav' | 'mobile_nav') => void }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -278,9 +278,9 @@ export default function Nav({ onTorvanaDemo }: { onTorvanaDemo?: () => void }) {
             <Phone size={15} strokeWidth={2.5} aria-hidden="true" />
             {PHONE_DISPLAY}
           </a>
-          {onTorvanaDemo ? (
+          {onDemo ? (
             <button
-              onClick={onTorvanaDemo}
+              onClick={() => onDemo('nav')}
               style={{ padding: '9px 22px', fontSize: '0.83rem', letterSpacing: '0.02em', display: 'inline-flex', alignItems: 'center', gap: '8px', borderRadius: '8px', fontFamily: 'var(--font-display)', fontWeight: 700, cursor: 'pointer', border: 'none', background: 'linear-gradient(135deg, #504ce2, #8b87f0)', color: '#fff', boxShadow: '0 8px 24px rgba(80,76,226,0.35)', transition: 'all 0.3s cubic-bezier(0.16,1,0.3,1)' }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)' }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = 'translateY(0)' }}
@@ -398,11 +398,11 @@ export default function Nav({ onTorvanaDemo }: { onTorvanaDemo?: () => void }) {
           </a>
 
           <div className="cc-mobile-drawer-cta">
-            {onTorvanaDemo ? (
+            {onDemo ? (
               <button
                 type="button"
                 className="cc-mobile-drawer-cta-btn"
-                onClick={() => { closeMobile(); onTorvanaDemo() }}
+                onClick={() => { closeMobile(); onDemo('mobile_nav') }}
               >
                 Book a demo
               </button>

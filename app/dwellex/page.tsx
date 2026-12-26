@@ -3,20 +3,29 @@
 import { useEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import Image from 'next/image'
 import { Check, Pause, Play, X } from 'lucide-react'
-import AnnouncementBanner from '@/components/AnnouncementBanner'
 import Nav from '@/components/nav/Nav'
 import Footer from '@/components/Footer'
 import SchedulerFrame from '@/components/analytics/SchedulerFrame'
 import BrowserFrame from '@/components/ui/BrowserFrame'
 import ExpandableBrowserFrame from '@/components/ui/ExpandableBrowserFrame'
 import { captureAttribution, readAttribution, trackEvent } from '@/lib/analytics'
-import { dwellexFaqs } from './dwellexContent'
+import { dwellexFaqGroups } from './dwellexContent'
 import './dwellex.css'
 
 const DWELLEX_SCHEDULER_SRC =
   'https://scheduler.zoom.us/case-compass/dwellex-demo?embed=true'
 
-type Tab = 'notices' | 'intake' | 'action' | 'timeline' | 'courts' | 'assignments' | 'staff'
+const tabs = [
+  { id: 'notices', label: '01 / Batch notices' },
+  { id: 'intake', label: '02 / Intake forms' },
+  { id: 'action', label: '03 / Action items' },
+  { id: 'timeline', label: '04 / Case timelines' },
+  { id: 'courts', label: '05 / Courts & notices' },
+  { id: 'assignments', label: '06 / Assignments' },
+  { id: 'staff', label: '07 / Staff home' },
+] as const
+
+type Tab = typeof tabs[number]['id']
 
 const matterStages = [
   {
@@ -71,11 +80,11 @@ const features: Record<Tab, {
   imgAlt: string
 }> = {
   notices: {
-    title: <>One upload.<br />A batch ready for review.</>,
-    body: 'Import a property management CSV, reuse saved column mappings and catch row-level issues before generating notices. State-specific compliance produces legally valid documents, including Pay or Quit notices, tailored to local housing laws and your configured court rules.',
+    title: <>Batch eviction notices</>,
+    body: 'Import a property management CSV and reuse saved column mappings. If a row is missing a service date, staff can find it before preparing the batch.',
     bullets: [
-      'Generate legally valid notices tailored to local housing laws',
-      'Pay or Quit and other jurisdiction-ready notice types',
+      'Check flagged rows against the source file',
+      'Preview Pay or Quit notices using your firm’s templates',
       'Review service dates and court expiration rules before finalizing',
     ],
     img: '/images/dwellex-dashboard.png',
@@ -105,7 +114,7 @@ const features: Record<Tab, {
   },
   timeline: {
     title: <>The case is the timeline.<br />Branches included.</>,
-    body: 'Design the matter once: who owns each step, what the property manager can see, which documents are required, and where the path splits when the facts change. List, diagram, or split view on every file. Nothing else in this market runs eviction this way.',
+    body: 'Design the matter once: who owns each step, what the property manager can see, which documents are required, and where the path splits when the facts change. List, diagram, or split view on every file.',
     bullets: [
       'Branching steps for service problems, revised quit dates, and restarts',
       'Attorney, case staff, and client-visible responsibilities on the same path',
@@ -116,7 +125,7 @@ const features: Record<Tab, {
   },
   courts: {
     title: <>Your courts.<br />Your notice periods.</>,
-    body: 'Configure the courts you file in and the notice types those courts expect. Set calendar days or court days, then override by court when a jurisdiction needs a different answer. Expiration dates stop guessing.',
+    body: 'Configure the courts you file in and the notice types those courts expect. Set calendar days or court days, then override by court when a jurisdiction needs a different answer.',
     bullets: [
       'Court days, locations, and counties in one place',
       'Notice periods with per-court overrides',
@@ -261,7 +270,6 @@ export default function DwellexPage() {
   const calcTracked = useRef(false)
   const calcTimer = useRef<number | null>(null)
   const estimate = useMemo(() => estimateFor(cases), [cases])
-  const feature = features[tab]
   const activeTrail = matterStages[flowStage].trail
 
   useEffect(() => {
@@ -294,7 +302,7 @@ export default function DwellexPage() {
     return url.toString()
   }, [schedulerSource])
 
-  const openScheduler = (ctaLocation: 'hero' | 'pricing' | 'pm_section' | 'footer_cta') => {
+  const openScheduler = (ctaLocation: 'hero' | 'pricing' | 'pm_section' | 'footer_cta' | 'nav' | 'mobile_nav' | 'footer') => {
     const source = ctaLocation === 'pm_section' ? 'pm-section' : ctaLocation
     setSchedulerSource(source)
     setSchedulerOpen(true)
@@ -315,8 +323,7 @@ export default function DwellexPage() {
   return (
     <>
       <div style={{ position: 'sticky', top: 0, zIndex: 200 }}>
-        <AnnouncementBanner />
-        <Nav />
+        <Nav onDemo={openScheduler} />
       </div>
       <div className="dw">
         <main id="main">
@@ -327,11 +334,11 @@ export default function DwellexPage() {
                 <span>LANDLORD–TENANT CASE MANAGEMENT</span>
               </div>
               <div className="dw-hero-grid">
-                <h1>Eviction software for law firms.<br /><em>One clear path.</em></h1>
+                <h1>Eviction software <br /><em>for law firms</em></h1>
                 <div className="dw-intro">
-                  <p>Dwellex is eviction and landlord-tenant case management software. Bring intake, state-specific notices, court dates, cure periods and client updates into one workspace built for your practice.</p>
+                  <p>Dwellex is eviction case management software by Case Compass for landlord-tenant law firms. Turn property manager submissions into cases, prepare notices in batches and track court dates through lockout.</p>
                   <button type="button" className="button" onClick={() => openScheduler('hero')}>
-                    See Dwellex in action <span aria-hidden="true">↗</span>
+                    Book a Dwellex demo <span aria-hidden="true">↗</span>
                   </button>
                   <a className="text-link" href="#workflow">Follow the workflow ↓</a>
                 </div>
@@ -376,8 +383,8 @@ export default function DwellexPage() {
           <section className="dw-workflow wrap" id="workflow">
             <div className="dw-section-head">
               <div>
-                <p className="eyebrow">FROM FIRST INTAKE TO FINAL STEP</p>
-                <h2>The whole process.<br /><em>Held together.</em></h2>
+                <p className="eyebrow">CASE WORKFLOW</p>
+                <h2>Eviction case management <br /><em>from intake to lockout</em></h2>
               </div>
               <p>Give your team a shared workflow and your clients a window into what comes next.</p>
             </div>
@@ -391,13 +398,13 @@ export default function DwellexPage() {
                 >
                   <span>0{i + 1} / {s.label.toUpperCase()}</span>
                   <h3>
-                    {i === 0 && 'Start with the details.'}
-                    {i === 1 && 'Turn data into action.'}
-                    {i === 2 && 'Keep the next step visible.'}
+                    {i === 0 && 'Review the request'}
+                    {i === 1 && 'Prepare eviction notices'}
+                    {i === 2 && 'Track court deadlines'}
                   </h3>
                   <p>
                     {i === 0 && 'Landlords submit tenant information and documents through your portal. Staff review each request before creating the case.'}
-                    {i === 1 && 'Generate legally valid notices from intake data — including Pay or Quit notices tailored to local housing laws — apply your court rules and assign the work to the right people.'}
+                    {i === 1 && 'Use intake data and your firm’s court settings to draft notices. Check the dates and language before approving each document.'}
                     {i === 2 && 'Track hearings, cure periods, vacate deadlines and lockout coordination, with automated reminders along the way.'}
                   </p>
                 </li>
@@ -407,15 +414,15 @@ export default function DwellexPage() {
 
           <section className="dw-pm wrap" id="property-managers">
             <div className="dw-pm-copy">
-              <p className="eyebrow">FOR PROPERTY MANAGERS</p>
-              <h2>Send the whole batch.<br /><em>Watch every case move.</em></h2>
-              <p>Export delinquent tenants from Rent Manager, Yardi, or any property management system as a CSV, and your attorney&apos;s team reviews and generates the notices in Dwellex. Every case, hearing date and vacate deadline shows up in one portal, so you stop chasing status by email.</p>
+              <p className="eyebrow">CLIENT PORTAL</p>
+              <h2>Bulk eviction intake <br /><em>for property managers</em></h2>
+              <p>Send your attorney a batch of requests in one file. The firm reviews each row before generating notices. Open the portal to see which units have a hearing date and which are waiting on your team.</p>
               <button type="button" className="button" onClick={() => openScheduler('pm_section')}>
-                Refer your eviction attorney to Dwellex <span aria-hidden="true">↗</span>
+                See the portal in a demo <span aria-hidden="true">↗</span>
               </button>
             </div>
             <ul className="dw-pm-points">
-              <li>Upload a CSV or sync from Rent Manager or Yardi, no retyping ledgers</li>
+              <li>Upload a Rent Manager or Yardi CSV, or ask about direct sync for your setup</li>
               <li>See notice, filing, hearing and lockout status for every unit in one portal</li>
               <li>Role-based access for regional managers, site staff and owners</li>
             </ul>
@@ -426,20 +433,12 @@ export default function DwellexPage() {
               <div className="dw-section-head">
                 <div>
                   <p className="eyebrow">A CLOSER LOOK</p>
-                  <h2>Built around the work.<br /><em>Right down to the details.</em></h2>
+                  <h2>Eviction software features <br /><em>for law firms</em></h2>
                 </div>
-                <p>Real product views.<br />One connected practice.</p>
+                <p>Explore the tools attorneys and paralegals use to review notices, manage deadlines and assign cases.</p>
               </div>
               <div className="dw-tabs" role="tablist" aria-label="Product features">
-                {([
-                  { id: 'notices' as const, label: '01 / Batch notices' },
-                  { id: 'intake' as const, label: '02 / Intake forms' },
-                  { id: 'action' as const, label: '03 / Action items' },
-                  { id: 'timeline' as const, label: '04 / Case timelines' },
-                  { id: 'courts' as const, label: '05 / Courts & notices' },
-                  { id: 'assignments' as const, label: '06 / Assignments' },
-                  { id: 'staff' as const, label: '07 / Staff home' },
-                ]).map((t) => (
+                {tabs.map((t, index) => (
                   <button
                     key={t.id}
                     id={`tab-${t.id}`}
@@ -448,39 +447,66 @@ export default function DwellexPage() {
                     aria-controls={`view-${t.id}`}
                     tabIndex={tab === t.id ? 0 : -1}
                     onClick={() => setTab(t.id)}
+                    onKeyDown={(event) => {
+                      const next = {
+                        ArrowRight: (index + 1) % tabs.length,
+                        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+                        Home: 0,
+                        End: tabs.length - 1,
+                      }[event.key]
+                      if (next === undefined) return
+                      event.preventDefault()
+                      setTab(tabs[next].id)
+                      document.getElementById('tab-' + tabs[next].id)?.focus()
+                    }}
                   >
                     {t.label}
                   </button>
                 ))}
               </div>
 
-              <article className="dw-feature" key={tab} id={`view-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`}>
-                <div className="dw-feature-copy">
-                  <h3>{feature.title}</h3>
-                  <p>{feature.body}</p>
-                  <ul>
-                    {feature.bullets.map((b) => <li key={b}>{b}</li>)}
-                  </ul>
-                </div>
-                <ExpandableBrowserFrame
-                  url="app.casecompass.io/dwellex"
-                  src={feature.img}
-                  alt={feature.imgAlt}
-                />
-              </article>
+              {tabs.map(({ id }) => {
+                const feature = features[id]
+                return (
+                  <article
+                    className="dw-feature"
+                    key={id}
+                    id={`view-${id}`}
+                    role="tabpanel"
+                    aria-labelledby={`tab-${id}`}
+                    hidden={tab !== id}
+                    tabIndex={0}
+                  >
+                    <div className="dw-feature-copy">
+                      <h3>{feature.title}</h3>
+                      <p>{feature.body}</p>
+                      <ul>
+                        {feature.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}
+                      </ul>
+                    </div>
+                    {tab === id && (
+                      <ExpandableBrowserFrame
+                        url="app.casecompass.io/dwellex"
+                        src={feature.img}
+                        alt={feature.imgAlt}
+                      />
+                    )}
+                  </article>
+                )
+              })}
 
               <div className="dw-support-features">
                 <div>
-                  <h3>State-specific compliance.</h3>
-                  <p>Generate legally valid notices, like a Pay or Quit notice, tailored to local housing laws and the court rules your firm configures.</p>
+                  <h3>State-specific notice templates</h3>
+                  <p>Use your firm’s templates and court settings to prepare a Pay or Quit notice. Review the language and expiration date before service.</p>
                 </div>
                 <div>
-                  <h3>Court day, ready to go.</h3>
+                  <h3>Court hearing lists</h3>
                   <p>Trial Lists group hearings by county and morning or afternoon session, with balances and a Word export for the docket.</p>
                 </div>
                 <div>
-                  <h3>Your systems stay in sync.</h3>
-                  <p>Connect Clio matters, tasks and documents. Dwellex also integrates with Practice Panther, Rent Manager and Yardi.</p>
+                  <h3>Practice management integrations</h3>
+                  <p>Sync matters, tasks and documents with Clio in both directions. Ask about the PracticePanther integration for your firm.</p>
                 </div>
               </div>
             </div>
@@ -489,7 +515,7 @@ export default function DwellexPage() {
           <section className="dw-pricing wrap" id="pricing">
             <div className="dw-price-intro">
               <p className="eyebrow">ROOM FOR YOUR WHOLE TEAM</p>
-              <h2>Price by caseload.<br /><em>Not by seat.</em></h2>
+              <h2>Eviction software pricing <br /><em>by monthly caseload</em></h2>
               <p>One platform fee. Unlimited users. Per-case rates that decrease as your monthly volume grows.</p>
               <div className="dw-base">
                 <strong>$399</strong>
@@ -550,21 +576,29 @@ export default function DwellexPage() {
 
           <section className="dw-faq">
             <div className="wrap dw-faq-grid">
-              <div>
-                <p className="eyebrow">A FEW THINGS TO KNOW</p>
-                <h2>Good questions.<br /><em>Clear answers.</em></h2>
+              <div className="dw-faq-intro">
+                <p className="eyebrow">DWELLEX</p>
+                <h2>Eviction software <br /><em>FAQs</em></h2>
+                <a href="https://blog.casecompass.io/posts/best-eviction-software-for-law-firms">
+                  Compare eviction software for law firms ↗
+                </a>
               </div>
               <div>
-                {dwellexFaqs.map((item) => (
-                  <details
-                    key={item.question}
-                    onToggle={(e) => {
-                      if (e.currentTarget.open) trackEvent('dwellex_faq_open', { question: item.question })
-                    }}
-                  >
-                    <summary>{item.question}</summary>
-                    <p>{item.answer}</p>
-                  </details>
+                {dwellexFaqGroups.map(group => (
+                  <section key={group.title} className="dw-faq-group">
+                    <h3>{group.title}</h3>
+                    {group.items.map(({ q, a }) => (
+                      <details
+                        key={q}
+                        onToggle={event => {
+                          if (event.currentTarget.open) trackEvent('dwellex_faq_open', { question: q })
+                        }}
+                      >
+                        <summary>{q}</summary>
+                        <p>{a}</p>
+                      </details>
+                    ))}
+                  </section>
                 ))}
               </div>
             </div>
@@ -573,9 +607,9 @@ export default function DwellexPage() {
           <section className="dw-cta">
             <div className="wrap">
               <p className="eyebrow">YOUR CASELOAD. YOUR WORKFLOW.</p>
-              <h2>See what a clearer<br /><em>day could look like.</em></h2>
+              <h2>See Dwellex <em>in action</em></h2>
               <div>
-                <p>Walk through Dwellex with your practice in mind.</p>
+                <p>Bring a sample workflow and see how your team would handle a batch of notices.</p>
                 <button type="button" className="button" onClick={() => openScheduler('footer_cta')}>
                   Book your Dwellex demo <span>↗</span>
                 </button>
@@ -584,7 +618,7 @@ export default function DwellexPage() {
           </section>
         </main>
       </div>
-      <Footer />
+      <Footer onDemo={() => openScheduler('footer')} />
 
       {schedulerOpen && (
         <div
