@@ -20,6 +20,7 @@ const footerLinks = [
       { label: 'Homepage', href: '/' },
       { label: 'About', href: '/about' },
       { label: 'Blog', href: 'https://blog.casecompass.io' },
+      { label: 'Legal Intake Guide', href: 'https://blog.casecompass.io/posts/legal-intake-process-guide' },
       { label: 'Integrations', href: '/integrations' },
       { label: 'Security', href: '/security' },
       { label: 'Changelog', href: '/changelog' },

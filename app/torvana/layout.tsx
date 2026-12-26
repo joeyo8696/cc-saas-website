@@ -162,7 +162,7 @@ export const metadata: Metadata = {
   title: {
     absolute: 'Torvana — PI Attorney Referral Software for Specialty Medical Practices',
   },
-  description: `${TORVANA_ENTITY} Built for imaging centers, surgery centers, orthopedics, and pain management — with a referring-attorney portal, lien/LOP visibility, funder portals, finance reports, and medical record retrieval that runs alongside your PACS, RIS, or EHR.`,
+  description: TORVANA_ENTITY,
   keywords: [
     'personal injury referral software for medical practices',
     'medical funding portal for personal injury practices',
@@ -196,7 +196,7 @@ export const metadata: Metadata = {
     description: TORVANA_ENTITY,
     images: [
       {
-        url: '/images/Torvana-Illustrator-Master.svg',
+        url: '/images/torvana-share.png',
         width: 1200,
         height: 630,
         alt: 'Torvana — Powered by Case Compass',

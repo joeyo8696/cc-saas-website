@@ -1,3 +1,5 @@
+import { faqSchemaFor } from '@/lib/faq'
+import { faqs } from './faqs'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -31,8 +33,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/images/mdl-portfolio-stats.png',
-        width: 1200,
-        height: 630,
+        width: 3448,
+        height: 1836,
         alt: 'MDL Portfolio Management',
       },
     ],
@@ -45,67 +47,14 @@ export const metadata: Metadata = {
   },
 }
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'How does Case Compass handle high-volume mass tort intake?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Case Compass handles intake at any volume — chatbots, webforms, and live transfer channels all feed directly into the same pipeline. The moment a claimant submits, Waypoint AI scores the intake against your tort-specific criteria. Your team sees scores and summaries without manually reviewing every submission.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can Waypoint score criteria specific to a particular mass tort?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Waypoint criteria are fully customizable per form and case type. You define what a qualified claimant looks like for your specific tort — exposure duration, diagnosis, statute of limitations, product use dates, and more. Pre-built criteria sets are available for Depo-Provera, Roundup (Glyphosate), and other active mass torts.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How does Case Compass support referral partner networks for mass torts?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Case Compass includes a dedicated Referral Partner Portal where co-counsel, referring attorneys, and marketing partners can log in to track the status of every lead they have referred. Fee tracking, lead attribution, and reporting are all built in.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Which active mass torts does Case Compass support?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Case Compass is currently used for Depo-Provera, Roundup (Glyphosate), and personal injury mass tort campaigns. Because Waypoint criteria are fully custom, firms can build intake scoring for any active or emerging tort in minutes.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does Case Compass integrate with legal CMS platforms used in mass tort?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Case Compass integrates with Filevine, Clio, LeadDocket, Litify, and other case management systems. Signed clients push automatically so your team can start working the case without manual data entry.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What is MDL Portfolio Management in Case Compass?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'MDL Portfolios let you group all leads related to a specific litigation — by intake form, marketing campaign, or both — into a named portfolio (e.g. "Hair Relaxer MDL 3060"). Each portfolio shows a live dashboard with total leads, AI-scored leads, high-value counts, average scores, a score distribution chart, and a full status breakdown. You can export all portfolio leads to CSV at any time, including AI scores and specific intake node responses as additional columns.',
-      },
-    },
-  ],
-}
+const faqSchema = faqSchemaFor(faqs)
 
 const breadcrumb = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.casecompass.io' },
-    { '@type': 'ListItem', position: 2, name: 'Solutions', item: 'https://www.casecompass.io/solutions' },
+    { '@type': 'ListItem', position: 2, name: 'IntakeOS', item: 'https://www.casecompass.io/intakeos' },
     { '@type': 'ListItem', position: 3, name: 'Mass Tort Intake Software', item: 'https://www.casecompass.io/solutions/mass-torts' },
   ],
 }

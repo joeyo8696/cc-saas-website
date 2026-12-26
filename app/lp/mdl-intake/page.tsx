@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: 'Case Compass',
     title: 'MDL Intake Software for Plaintiff Firms | Case Compass',
     description: 'Qualify claimants, organize MDL portfolios, map PFS fields, and export court-ready data. Purpose-built for firms running active mass tort campaigns.',
-    images: [{ url: '/images/cc-logo-white.png', width: 1200, height: 630, alt: 'MDL Intake Software — Case Compass' }],
+    images: [{ url: '/images/case-compass-share.png', width: 1200, height: 630, alt: 'MDL Intake Software — Case Compass' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -293,6 +293,7 @@ export default function MdlIntakePage() {
           <Link href="/solutions/mass-torts" style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.3)', textDecoration: 'none' }}>Mass Torts</Link>
           <Link href="/lp/social-media" style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.3)', textDecoration: 'none' }}>Social Media MDL</Link>
           <Link href="/lp/hair-relaxer" style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.3)', textDecoration: 'none' }}>Hair Relaxer MDL</Link>
+          <Link href="/lp/roblox" style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.3)', textDecoration: 'none' }}>Roblox MDL</Link>
           <Link href="/privacy" style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.3)', textDecoration: 'none' }}>Privacy</Link>
         </div>
       </footer>

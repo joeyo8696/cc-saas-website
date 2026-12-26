@@ -1,0 +1,61 @@
+name: Deploy Case Compass blog
+
+on:
+  push:
+    branches: [main]
+    paths: ['cf/blog/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: case-compass-blog-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: main
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Prepare static blog and install locked Wrangler
+        run: |
+          python3 .github/blog-deploy/stage.py "$RUNNER_TEMP/blog"
+          npm ci --prefix .github/blog-deploy --ignore-scripts --no-audit --no-fund
+
+      - name: Publish to Cloudflare Pages
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set the repository variable CLOUDFLARE_ACCOUNT_ID}"
+          : "${CLOUDFLARE_API_TOKEN:?Set the Actions secret CLOUDFLARE_API_TOKEN}"
+          .github/blog-deploy/node_modules/.bin/wrangler pages deploy "$RUNNER_TEMP/blog" \
+            --project-name blog-casecompass --branch main \
+            --commit-hash "$(git rev-parse HEAD)" --commit-dirty=false
+
+      - name: Verify the live blog
+        run: |
+          for attempt in {1..12}; do
+            if curl --max-time 12 -fsS https://blog.casecompass.io/sitemap.xml -o "$RUNNER_TEMP/live.xml" &&
+               cmp -s "$RUNNER_TEMP/live.xml" "$RUNNER_TEMP/blog/sitemap.xml" &&
+               curl --max-time 12 -fsS https://blog.casecompass.io/ -o "$RUNNER_TEMP/live.html" &&
+               cmp -s "$RUNNER_TEMP/live.html" "$RUNNER_TEMP/blog/index.html"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Live homepage or sitemap differs from the release"
+          exit 1

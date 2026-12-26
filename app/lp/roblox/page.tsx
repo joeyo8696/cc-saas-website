@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     siteName: 'Case Compass',
     title: 'Roblox Mass Tort Litigation Software | Case Compass',
     description: 'Automate Roblox MDL claimant intake. Double conversion rates, cut intake costs 90%, validate evidence automatically — powered by Waypoint AI.',
-    images: [{ url: '/images/cc-logo-white.png', width: 1200, height: 630, alt: 'Roblox Mass Tort Litigation Intake — Case Compass' }],
+    images: [{ url: '/images/case-compass-share.png', width: 1200, height: 630, alt: 'Roblox Mass Tort Litigation Intake — Case Compass' }],
   },
   twitter: {
     card: 'summary_large_image',

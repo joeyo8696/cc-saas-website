@@ -94,7 +94,7 @@ export default function HomePageContent() {
                 <p className="hp-eyebrow"><span className="hp-dash" /> ONE COMPANY. THREE PURPOSE-BUILT PLATFORMS.</p>
                 <h1>Smart intake.<br /><span>Connected practices.</span></h1>
                 <p className="hp-hero-lede">
-                  From the first conversation to the next critical step — software that keeps clients, patients and partners moving forward.
+                  Case Compass builds software for legal intake, medical referrals and eviction case management.
                 </p>
                 <div className="hp-hero-ctas">
                   <button type="button" className="hp-hero-cta" onClick={openModal}>

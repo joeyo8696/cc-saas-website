@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <url>
@@ -11,18 +10,10 @@
   </url>
 
   <url>
-    <loc>https://blog.casecompass.io/posts/best-eviction-software-for-law-firms.html</loc>
+    <loc>https://blog.casecompass.io/posts/best-eviction-software-for-law-firms</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <news:news>
-      <news:publication>
-        <news:name>Case Compass Blog</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-09-25</news:publication_date>
-      <news:title>Best Eviction Software for Law Firms in 2026: What to Look For and How the Options Compare</news:title>
-    </news:news>
     <image:image>
       <image:loc>https://blog.casecompass.io/images/dwellex-dashboard.png</image:loc>
       <image:caption>Dwellex batch notice review workspace</image:caption>
@@ -42,18 +33,10 @@
   </url>
 
   <url>
-    <loc>https://blog.casecompass.io/posts/agent-workforce-platform-launch.html</loc>
+    <loc>https://blog.casecompass.io/posts/agent-workforce-platform-launch</loc>
     <lastmod>2026-06-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <news:news>
-      <news:publication>
-        <news:name>Case Compass Blog</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-06-06</news:publication_date>
-      <news:title>Introducing the Agent Workforce Platform: Live Transfer Inbox, Softphone, SOPs &amp; More</news:title>
-    </news:news>
     <image:image>
       <image:loc>https://blog.casecompass.io/images/agent-platform-live-transfer-inbox.png</image:loc>
       <image:caption>Case Compass Live Transfer Inbox — real-time queue with agent assignments</image:caption>
@@ -73,18 +56,10 @@
   </url>
 
   <url>
-    <loc>https://blog.casecompass.io/posts/referrals-and-waypoint-launch.html</loc>
+    <loc>https://blog.casecompass.io/posts/referrals-and-waypoint-launch</loc>
     <lastmod>2026-02-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <news:news>
-      <news:publication>
-        <news:name>Case Compass Blog</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-02-27</news:publication_date>
-      <news:title>Introducing Referrals &amp; Waypoint: Smarter Intake, Stronger Partnerships</news:title>
-    </news:news>
     <image:image>
       <image:loc>https://blog.casecompass.io/images/referrals-reporting.png</image:loc>
       <image:caption>Case Compass Referrals Reporting Dashboard</image:caption>
@@ -96,18 +71,10 @@
   </url>
 
   <url>
-    <loc>https://blog.casecompass.io/posts/building-a-referral-partner-program.html</loc>
+    <loc>https://blog.casecompass.io/posts/building-a-referral-partner-program</loc>
     <lastmod>2026-03-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <news:news>
-      <news:publication>
-        <news:name>Case Compass Blog</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-03-21</news:publication_date>
-      <news:title>Building a Referral Partner Program for Your Law Firm</news:title>
-    </news:news>
     <image:image>
       <image:loc>https://blog.casecompass.io/images/referrer-portal.png</image:loc>
       <image:caption>Case Compass Referral Partner Portal</image:caption>
@@ -115,18 +82,10 @@
   </url>
 
   <url>
-    <loc>https://blog.casecompass.io/posts/5-signs-your-law-firm-has-outgrown-its-contact-form.html</loc>
+    <loc>https://blog.casecompass.io/posts/5-signs-your-law-firm-has-outgrown-its-contact-form</loc>
     <lastmod>2026-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <news:news>
-      <news:publication>
-        <news:name>Case Compass Blog</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-04-01</news:publication_date>
-      <news:title>5 Signs Your Law Firm Has Outgrown Its Contact Form</news:title>
-    </news:news>
     <image:image>
       <image:loc>https://blog.casecompass.io/images/intake-form-builder.png</image:loc>
       <image:caption>Case Compass Intake Form Builder</image:caption>
@@ -146,18 +105,17 @@
   </url>
 
   <url>
-    <loc>https://blog.casecompass.io/posts/legal-intake-software-guide.html</loc>
+    <loc>https://blog.casecompass.io/posts/legal-intake-software-guide</loc>
     <lastmod>2026-04-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <news:news>
-      <news:publication>
-        <news:name>Case Compass Blog</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-04-15</news:publication_date>
-      <news:title>Legal Intake Software Guide: How Plaintiff Firms Capture, Score, and Convert Leads</news:title>
-    </news:news>
+  </url>
+
+  <url>
+    <loc>https://blog.casecompass.io/posts/legal-intake-process-guide</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
 
 </urlset>

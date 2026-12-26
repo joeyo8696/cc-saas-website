@@ -112,7 +112,7 @@ export const metadata: Metadata = {
       'Automates client intake, qualifies leads with AI, and converts prospects for plaintiff law firms.',
     images: [
       {
-        url: '/images/cc-logo-white.png',
+        url: '/images/case-compass-share.png',
         width: 1200,
         height: 630,
         alt: 'Case Compass — Smart Intake. Smarter Firms.',
@@ -177,62 +177,6 @@ const globalJsonLd = {
       description:
         'Case Compass builds IntakeOS for plaintiff firms, Torvana for specialty medical practices, and Dwellex for landlord-tenant law.',
       publisher: { '@id': 'https://www.casecompass.io/#organization' },
-    },
-    {
-      '@type': 'SoftwareApplication',
-      '@id': 'https://www.casecompass.io/#software',
-      name: 'IntakeOS',
-      alternateName: ['Case Compass', 'Intake OS'],
-      applicationCategory: 'BusinessApplication',
-      applicationSubCategory: 'Legal Intake Software',
-      operatingSystem: 'Web',
-      url: 'https://www.casecompass.io/intakeos',
-      description:
-        'IntakeOS is legal intake software for plaintiff law firms. It automates client intake with AI chatbots and webforms, scores every lead with Waypoint AI, manages referral partner networks, and closes retainers with built-in e-signature — all in one platform.',
-      keywords:
-        'legal intake software, law firm intake automation, plaintiff intake software, mass tort intake, workers comp intake, AI lead scoring, legal chatbot, attorney intake software',
-      featureList: [
-        'Legal intake chatbots and webforms',
-        'AI-powered lead scoring (Waypoint)',
-        'Mass tort intake qualification',
-        'Workers compensation intake automation',
-        'Live transfer management',
-        'Referral partner portal and fee tracking',
-        'E-signature retainer closing',
-        'Case management integration (Clio, Filevine, Litify, LeadDocket)',
-        'UTM and attribution tracking',
-        'Intake analytics and reporting',
-      ],
-      provider: { '@id': 'https://www.casecompass.io/#organization' },
-    },
-    {
-      '@type': 'Service',
-      '@id': 'https://www.casecompass.io/#service',
-      name: 'Legal Intake Software',
-      serviceType: 'Legal Intake Automation',
-      provider: { '@id': 'https://www.casecompass.io/#organization' },
-      url: 'https://www.casecompass.io/intakeos',
-      description:
-        'Case Compass provides IntakeOS legal intake software for plaintiff law firms, including AI chatbot intake, webform intake, Waypoint lead scoring, referral management, and e-signature retainer closing.',
-      areaServed: {
-        '@type': 'Country',
-        name: 'United States',
-      },
-      audience: {
-        '@type': 'Audience',
-        audienceType: 'Plaintiff Law Firms',
-      },
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Legal Intake Solutions',
-        itemListElement: [
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Legal Intake Chatbot' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Webform Intake Automation' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Waypoint AI Lead Scoring' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Mass Tort Intake Qualification' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Referral Partner Management' } },
-        ],
-      },
     },
   ],
 }
