@@ -28,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/torvana/orthopedics'),
     entry('/torvana/surgery-centers'),
     entry('/torvana/pain-management'),
+    entry('/dwellex/eviction-attorneys'),
+    entry('/dwellex/property-managers'),
     entry('/dwellex', { changeFrequency: 'weekly', priority: 0.98 }),
 
     // Intake software comparisons
