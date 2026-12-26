@@ -26,6 +26,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/torvana', { changeFrequency: 'weekly', priority: 0.98 }),
     entry('/dwellex', { changeFrequency: 'weekly', priority: 0.98 }),
 
+    // Intake software comparisons
+    entry('/compare/intakeos-vs-lead-docket'),
+    entry('/compare/intakeos-vs-lawmatics'),
+
     // Solutions
     entry('/solutions/waypoint', { changeFrequency: 'weekly', priority: 0.95 }),
     entry('/solutions/agent-platform', { changeFrequency: 'weekly', priority: 0.92 }),
