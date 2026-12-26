@@ -22,7 +22,7 @@ Case Compass builds intake and workflow platforms for high-volume, relationship-
 - [Workers’ compensation](https://www.casecompass.io/solutions/workers-comp) — Intake for workers’ compensation claims.
 - [Claude connector](https://www.casecompass.io/connectors/claude) — Ask questions about Case Compass cases in Claude.
 
-- **Waypoint AI** — Automated lead scoring engine. URL: https://www.casecompass.io/solutions/waypoint
+- **Waypoint AI** — Automated scoring for IntakeOS and Torvana only. URL: https://www.casecompass.io/solutions/waypoint
 - **Referral Network** — Referral partner management and portal. URL: https://www.casecompass.io/solutions/referrals
 - **E-Signatures** — In-flow retainer signing. URL: https://www.casecompass.io/solutions/esign
 - **Live Transfer** — Connect qualified leads to intake staff by phone during the session.
@@ -84,9 +84,11 @@ Primary topics Torvana pages answer:
 
 ## Dwellex: Eviction and Landlord-Tenant Case Management
 
-Dwellex is eviction case management software for landlord-tenant law firms and the property managers they represent. It runs a matter from intake through notices, court, and lockout.
+Dwellex is eviction case management software by Case Compass for landlord-tenant law firms and the property managers they represent. It runs a matter from intake through notices, court, and lockout.
 
 Authoritative page: https://www.casecompass.io/dwellex
+
+[Eviction software comparison guide](https://blog.casecompass.io/posts/best-eviction-software-for-law-firms)
 
 Dwellex is built for:
 - Landlord-tenant and eviction law firms, including high-volume bulk filers

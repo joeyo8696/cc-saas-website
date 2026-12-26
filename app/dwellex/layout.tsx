@@ -1,29 +1,26 @@
 import type { Metadata } from 'next'
 import {
   DWELLEX_META_DESCRIPTION,
+  DWELLEX_URL,
   dwellexBreadcrumbSchema,
   dwellexFaqSchema,
   dwellexSoftwareSchema,
 } from './dwellexContent'
 
 const DWELLEX_PAGE_TITLE =
-  'Dwellex | Eviction Case Management for Law Firms'
+  'Eviction Software for Law Firms | Dwellex by Case Compass'
 
 const dwellexWebPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: DWELLEX_PAGE_TITLE,
-  url: 'https://www.casecompass.io/dwellex',
+  url: DWELLEX_URL,
   description: DWELLEX_META_DESCRIPTION,
-  isPartOf: {
-    '@type': 'WebSite',
-    name: 'Case Compass',
-    url: 'https://www.casecompass.io',
-  },
-  about: {
-    '@type': 'SoftwareApplication',
-    name: 'Dwellex',
-  },
+  '@id': DWELLEX_URL + '#webpage',
+  isPartOf: { '@id': 'https://www.casecompass.io/#website' },
+  publisher: { '@id': 'https://www.casecompass.io/#organization' },
+  mainEntity: { '@id': DWELLEX_URL + '#software' },
+  breadcrumb: { '@id': DWELLEX_URL + '#breadcrumbs' },
   primaryImageOfPage: {
     '@type': 'ImageObject',
     url: 'https://www.casecompass.io/images/dwellex-dashboard.png',
@@ -35,14 +32,15 @@ const dwellexWebPageSchema = {
 }
 
 export const metadata: Metadata = {
+  keywords: ['Dwellex', 'eviction software for law firms', 'landlord-tenant case management', 'bulk eviction notices', 'eviction deadline tracking'],
   title: { absolute: DWELLEX_PAGE_TITLE },
   description: DWELLEX_META_DESCRIPTION,
   alternates: {
-    canonical: 'https://www.casecompass.io/dwellex',
+    canonical: DWELLEX_URL,
   },
   openGraph: {
     type: 'website',
-    url: 'https://www.casecompass.io/dwellex',
+    url: DWELLEX_URL,
     siteName: 'Case Compass',
     title: DWELLEX_PAGE_TITLE,
     description: DWELLEX_META_DESCRIPTION,
