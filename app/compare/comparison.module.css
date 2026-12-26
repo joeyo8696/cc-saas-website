@@ -1,0 +1,93 @@
+.page {
+  --ink: #171934;
+  --purple: #5140bb;
+  --line: #d9d6e4;
+  color: var(--ink);
+  background: #f9f6ef;
+  line-height: 1.65;
+}
+.wrap { width: min(1160px, 90%); margin: auto; }
+.page h1, .page h2 {
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 550;
+  line-height: 1.08;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+  margin: 14px 0 22px;
+}
+.page h1 { font-size: clamp(3rem, 6.5vw, 5.75rem); }
+.page h1 em { display: block; color: var(--purple); font-style: normal; }
+.page h2 { font-size: clamp(2rem, 3.5vw, 3rem); }
+.page a { text-decoration: underline; text-underline-offset: 4px; }
+.page a:hover { text-decoration-thickness: 2px; }
+.crumbs, .sources { font-size: .875rem; color: #575771; }
+.crumbs { padding-top: 30px; }
+.crumbs a { margin-right: 6px; }
+.hero, .practice .wrap, .bottom .wrap {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  align-items: center;
+  gap: clamp(42px, 7vw, 100px);
+  padding-block: clamp(54px, 6vw, 90px);
+}
+.label {
+  font: 650 .78rem/1.6 var(--font-display), sans-serif;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+.intro { font-size: 1.1rem; max-width: 68ch; color: #484960; }
+.actions, .links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.actions { margin-top: 28px; }
+.actions a { display: inline-flex; align-items: center; gap: 6px; font-size: .94rem; }
+.example {
+  border-radius: 20px;
+  border: 1px solid #ded9ef;
+  background: linear-gradient(150deg, #ebe7ff, #fff 66%);
+  padding: clamp(20px, 3vw, 38px);
+  box-shadow: 0 18px 46px #33226010;
+}
+.example .label { display: flex; align-items: center; gap: 10px; }
+.example blockquote { font: 550 1.32rem/1.4 var(--font-heading), sans-serif; letter-spacing: -.02em; margin: 20px 0 26px; }
+.example li { position: relative; padding: 0 0 16px 26px; color: #50516b; font-size: .93rem; }
+.example li::before { content: ''; position: absolute; width: 10px; height: 10px; background: var(--purple); border-radius: 50%; top: 7px; left: 0; }
+.example li:not(:last-child)::after { content: ''; position: absolute; width: 2px; background: #d8d0ff; top: 20px; bottom: -4px; left: 4px; }
+.example li:last-child { padding-bottom: 0; }
+.example strong { display: block; color: var(--ink); }
+.workflows { background: white; padding-block: clamp(48px, 6vw, 88px); scroll-margin-top: 64px; }
+.matrix { width: 100%; margin: 32px 0 20px; text-align: left; border-collapse: collapse; }
+.matrix th, .matrix td { vertical-align: top; padding: 20px; border-bottom: 1px solid var(--line); }
+.matrix th { font-family: var(--font-heading), sans-serif; }
+.matrix thead { background: var(--ink); color: white; }
+.matrix thead th:nth-child(2) { background: var(--purple); }
+.matrix td { width: 40%; color: #45465e; }
+.matrix td:first-of-type { background: #f6f5ff; }
+.matrix td span { display: none; }
+.links { color: var(--purple); font-size: .92rem; margin-top: 18px; }
+.practice { background: #10172e; color: white; }
+.practice .label { color: #b8adff; }
+.practice .wrap, .bottom .wrap { grid-template-columns: 1fr 1.25fr; align-items: start; }
+.practice fieldset { min-width: 0; margin-bottom: 18px; border-bottom: 1px solid #434963; }
+.practice legend { font-weight: 600; }
+.products { display: grid; grid-template-columns: repeat(2, 1fr); }
+.practice label { display: flex; min-height: 48px; gap: 10px; align-items: center; cursor: pointer; font-size: .94rem; }
+.practice input { flex: none; width: 18px; height: 18px; accent-color: #b8adff; }
+.practice label:has(:checked) { color: #9ee7dc; }
+.bottom button { margin-top: 24px; }
+.bottom details { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.bottom summary { cursor: pointer; font-weight: 600; }
+.bottom details p { margin-top: 14px; }
+@media (max-width: 850px) {
+  .hero, .practice .wrap, .bottom .wrap { grid-template-columns: 1fr; gap: 34px; }
+  .hero { padding-top: 32px; }
+  .matrix th, .matrix td { padding: 14px; }
+}
+@media (max-width: 650px) {
+  .matrix thead { display: block; position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .matrix thead th { display: block; padding: 0; width: 1px; overflow: hidden; }
+  .matrix, .matrix tbody, .matrix tr, .matrix td, .matrix tbody th { display: block; width: 100%; }
+  .matrix tbody th { color: white; background: var(--ink); }
+  .matrix td span { display: block; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+  .matrix tr { margin-bottom: 20px; }
+  .links { gap: 12px 18px; }
+}

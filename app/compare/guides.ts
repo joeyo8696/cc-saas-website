@@ -1,0 +1,81 @@
+export const leadDocket = {
+  slug: 'intakeos-vs-lead-docket',
+  vendor: 'Lead Docket',
+  title: 'IntakeOS vs. Lead Docket for Plaintiff Law Firms',
+  description: 'Compare case screening, live transfers and Filevine handoffs. See when to keep Lead Docket and add IntakeOS for qualification.',
+  intro: 'Already working in Lead Docket? You can keep your pipeline and use IntakeOS to screen inquiries, flag missing facts and connect qualified prospects to an agent during the conversation.',
+  question: 'Where should screening happen?',
+  fit: 'If your staff already manage follow-up in Lead Docket, start with the work they do before opening a lead. How often do they have to call back just to get the facts needed for review?',
+  focus: 'Personal injury intake',
+  scenario: '“I was rear-ended last week. I have hospital bills, but I don’t have the police report yet.”',
+  steps: [
+    ['Capture', 'Ask when the crash happened and what treatment the driver received.'],
+    ['Review', 'Check the Waypoint summary and flag the missing report for staff.'],
+    ['Route', 'Connect the driver to an agent and send the qualified lead to Lead Docket.'],
+  ],
+  rows: [
+    ['First contact', 'Branch the chat or embedded form by case type. Keep answers and the transcript together.', 'Use intake scripts and custom fields to collect contact details and facts for qualification.'],
+    ['Case review', 'Waypoint scores the inquiry against your criteria and shows a written summary, category scores and flags.', 'Lead Docket offers AI summaries of case facts, communication sentiment analysis and intake timelines.'],
+    ['Staff follow-up', 'Transfer a qualified prospect to an available agent with the transcript. Use a callback queue when staff are busy.', 'Configure rules for status changes, messages and lead forms. Automation availability depends on your contract.'],
+    ['Filevine handoff', 'Send signed case details to Filevine, or send qualified intake data and scores to Lead Docket for your team to manage there.', 'With Filevine connected, staff can select a lead in the Pending Filevine queue and post it to Filevine.'],
+  ],
+  decision: 'Keep Lead Docket if your intake scripts, follow-up and Filevine process already cover what staff need. Test IntakeOS alongside it if agents spend time reconstructing conversations or screening incomplete leads.',
+  test: 'Follow one lead into Filevine',
+  prompts: [
+    'Show which facts are missing and how the reviewer sees them.',
+    'Transfer the conversation without asking the driver to repeat the story.',
+    'Show who owns the next call when no agent answers.',
+    'Find the intake fields in Filevine and check that only one matter was created.',
+  ],
+  faqs: [
+    { q: 'Can we use IntakeOS and Lead Docket together?', a: 'Yes. IntakeOS can send qualified leads, intake details and Waypoint scores to Lead Docket. Decide which team owns follow-up and which system is responsible for creating the matter in Filevine.' },
+    { q: 'Do we need Lead Docket to use IntakeOS with Filevine?', a: 'No. IntakeOS can send signed case and intake details directly to Filevine. If you also use Lead Docket, review both routes with your implementation team before enabling them.' },
+    { q: 'How should we compare AI screening?', a: 'Use two fictional inquiries with the same facts except for one missing detail. Compare the summaries, see how each system handles the omission and ask an intake manager to explain the next step.' },
+  ],
+  sources: [
+    ['Lead Docket features', 'https://www.leaddocket.com/features/'],
+    ['Automation rules', 'https://support.leaddocket.com/hc/en-us/articles/7949869903259-Automations'],
+    ['Posting cases to Filevine', 'https://support.leaddocket.com/hc/en-us/articles/360045902931-Posting-Cases-to-Filevine'],
+  ],
+}
+
+export const lawmatics = {
+  slug: 'intakeos-vs-lawmatics',
+  vendor: 'Lawmatics',
+  title: 'IntakeOS vs. Lawmatics for Legal Client Intake',
+  description: 'Compare Lawmatics CRM automation with IntakeOS live intake, AI screening and retainer signing. Test an after-hours inquiry in both systems.',
+  intro: 'Lawmatics brings intake forms, follow-up campaigns and e-signatures into a legal CRM. IntakeOS helps plaintiff firms assess a case during a conversation, bring in an agent and collect a retainer while the prospect is still online.',
+  question: 'When should a person take over?',
+  fit: 'Picture a prospect who replies to a reminder with a question about signing. Can the next agent see the entire conversation? What happens to the scheduled reminders once the person signs?',
+  focus: 'After-hours inquiry',
+  scenario: '“I filled out the form last night. I’d like to talk to someone before I sign.”',
+  steps: [
+    ['Review', 'Read the intake answers and Waypoint assessment before calling.'],
+    ['Connect', 'Route the callback to staff so the prospect can ask questions.'],
+    ['Sign', 'Once the firm approves, offer a prefilled retainer for e-signature.'],
+  ],
+  rows: [
+    ['Intake questions', 'Use a branching conversation or web form to collect facts specific to the practice area.', 'Build custom intake forms for different practice areas and case types inside the CRM.'],
+    ['Prioritization', 'Review a written case summary, flagged details and scores based on your firm’s criteria.', 'Organize prospective matters by milestones in a configurable intake pipeline. Entering a stage can start an automation.'],
+    ['Follow-up', 'Let an agent join a live conversation with the transcript, or schedule a callback through Agent Workforce.', 'Use automated follow-ups and exit conditions to stop a sequence when a prospect completes a step.'],
+    ['Retainer signing', 'Use intake answers to prefill a retainer for signature during the session, then send the signed case to your case system.', 'Collect e-signatures in the CRM and configure reminders around document completion.'],
+  ],
+  decision: 'Start with Lawmatics if the priority is managing client relationships and campaigns in a legal CRM. Start with IntakeOS if the priority is getting a screened inquiry to a person who can review it and help the prospect sign during the same session.',
+  test: 'Try a callback and a late signature',
+  prompts: [
+    'Submit a form after hours and show where the callback appears.',
+    'Find the original answers and the question about signing before the call.',
+    'Show what staff can change in a prefilled document before it goes out.',
+    'Sign after a reminder is scheduled. Check whether the next reminder stops.',
+  ],
+  faqs: [
+    { q: 'Is IntakeOS a Lawmatics alternative?', a: 'For intake, compare how each handles qualification, staff follow-up and signing. If you also rely on Lawmatics for marketing campaigns or ongoing contact management, inventory those workflows separately before switching.' },
+    { q: 'Can we keep our current case management software?', a: 'IntakeOS supports Filevine, Clio and Litify. Ask to see a signed test case in your own system and verify which fields arrive. If you need a direct Lawmatics connection, confirm that requirement with Case Compass before choosing a setup.' },
+    { q: 'What if a prospect needs a conversation before signing?', a: 'An available intake agent can take over with the transcript in view. When no agent is available, your firm can configure a callback so someone reviews the inquiry before offering the retainer.' },
+  ],
+  sources: [
+    ['Lawmatics client intake', 'https://www.lawmatics.com/client-intake/'],
+    ['Intake pipeline', 'https://help.lawmatics.com/en/articles/10699827-intake-pipeline'],
+    ['Automation exit conditions', 'https://help.lawmatics.com/en/articles/10699927-exit-conditions'],
+  ],
+}

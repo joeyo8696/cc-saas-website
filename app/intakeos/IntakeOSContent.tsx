@@ -512,6 +512,7 @@ export default function IntakeOSPage() {
                     lead tracking and automated follow-up. Already use it? Keep your pipeline there
                     and send qualified leads, intake details and Waypoint scores from IntakeOS.
                   </p>
+                  <Link className="text-link" href="/compare/intakeos-vs-lead-docket">IntakeOS vs. Lead Docket →</Link>
                 </article>
                 <article>
                   <h3>Lawmatics</h3>
@@ -520,6 +521,7 @@ export default function IntakeOSPage() {
                     with custom forms, automated follow-up and e-signatures. If you’re comparing it
                     with IntakeOS, ask to see where a staff member takes over from automation.
                   </p>
+                  <Link className="text-link" href="/compare/intakeos-vs-lawmatics">IntakeOS vs. Lawmatics →</Link>
                 </article>
               </div>
               <button type="button" className="button" onClick={openModal}>

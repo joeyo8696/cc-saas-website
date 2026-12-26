@@ -29,6 +29,11 @@ Case Compass builds intake and workflow platforms for high-volume, relationship-
 - **Analytics & Attribution** — Full-funnel marketing attribution from first click to signed retainer.
 - **MDL Portfolio Management** — Mass tort caseloads by litigation with AI scoring dashboards. URL: https://www.casecompass.io/solutions/mass-torts
 
+## IntakeOS comparisons
+
+- [IntakeOS vs. Lead Docket](https://www.casecompass.io/compare/intakeos-vs-lead-docket) — Lead screening, using both tools and Filevine handoff.
+- [IntakeOS vs. Lawmatics](https://www.casecompass.io/compare/intakeos-vs-lawmatics) — Staff callbacks, CRM automation and retainer signing.
+
 ## Legal intake guides
 
 - [Legal intake: a step-by-step guide](https://blog.casecompass.io/posts/legal-intake-process-guide) — Steps, questions, scorecard and metrics for plaintiff firms.
