@@ -155,20 +155,20 @@ const features: Record<Tab, {
 
 const stepCopy = [
   {
-    title: 'Meet them where they are.',
-    body: 'Engage visitors through conversational chat or embedded forms, with questions tailored to the case type.',
+    title: 'Collect the facts.',
+    body: 'A driver reports a rear-end collision in chat. Your intake flow asks when it happened and what treatment they received.',
   },
   {
-    title: 'Put your criteria to work.',
-    body: 'Waypoint evaluates submissions against the rules your firm defines, helping your team prioritize its review.',
+    title: 'Review the case summary.',
+    body: 'Waypoint applies your criteria and gives staff a written summary, scores by category and flags to review.',
   },
   {
-    title: 'Make the moment count.',
-    body: 'Route qualified leads to available intake staff. Keep the transcript and case context with the conversation.',
+    title: 'Connect with an agent.',
+    body: 'An available agent sees the transcript and can ask about missing details. If everyone is busy, schedule a callback.',
   },
   {
-    title: 'Give the case a strong start.',
-    body: 'Collect a pre-filled retainer signature, then send the case and intake details to your case management system.',
+    title: 'Sign and sync.',
+    body: 'If your team decides to proceed, the driver can sign a prefilled retainer online. Send the signed case and intake details to your system.',
   },
 ]
 
@@ -287,16 +287,16 @@ export default function IntakeOSPage() {
                     priority
                   />
                 </Link>
-                <span className="io-label">BUILT FOR PLAINTIFF LAW</span>
+                <span className="io-label">BY CASE COMPASS</span>
               </div>
               <div className="io-headline">
-                <h1>First contact.<br /><em>Forward motion.</em></h1>
+                <h1>Legal case intake software <em>for plaintiff firms.</em></h1>
                 <div>
-                  <p>Turn interest into qualified cases. Bring intake, scoring, live conversations and signed retainers into one connected flow.</p>
+                  <p>IntakeOS gives your team a case summary and a score based on your criteria. Connect prospects to a live agent and collect a signed retainer in the same session. Keep Filevine, Clio, Litify or Lead Docket.</p>
                   <button type="button" className="button" onClick={openModal}>
-                    See what IntakeOS can do <span aria-hidden="true">↗</span>
+                    Book an IntakeOS demo <span aria-hidden="true">↗</span>
                   </button>
-                  <a className="text-link" href="#workflow">From first click to signed client ↓</a>
+                  <a className="text-link" href="#compare">Compare intake workflows ↓</a>
                 </div>
               </div>
 
@@ -309,8 +309,13 @@ export default function IntakeOSPage() {
                 />
                 <div className="io-hero-product">
                   <BrowserFrame url={`app.casecompass.io · ${leadStages[flowStage].label}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/images/intake.png" width={3452} height={1826} alt="IntakeOS inbox showing leads, case details and intake management controls" />
+                    <Image
+                      src="/images/intake.png"
+                      width={3452}
+                      height={1826}
+                      sizes="(max-width: 1100px) 100vw, (max-width: 1340px) 55vw, 712px"
+                      alt="IntakeOS inbox showing leads, case details and intake management controls"
+                    />
                   </BrowserFrame>
                 </div>
               </div>
@@ -320,10 +325,10 @@ export default function IntakeOSPage() {
           <section className="io-journey wrap" id="workflow">
             <div className="dw-section-head">
               <div>
-                <p className="eyebrow">EVERY HANDOFF HAS A NEXT STEP</p>
-                <h2>Keep the momentum.<br /><em>From click to client.</em></h2>
+                <p className="eyebrow">HOW INTAKEOS WORKS</p>
+                <h2>From first message<br /><em>to signed retainer.</em></h2>
               </div>
-              <p>Your intake team gets the context to act. Your prospective clients get a clear path forward.</p>
+              <p>Follow a personal injury inquiry from a website chat to the case record your staff opens.</p>
             </div>
             <ol className="io-steps">
               {leadStages.map((s, i) => (
@@ -346,7 +351,7 @@ export default function IntakeOSPage() {
               <div className="dw-section-head">
                 <div>
                   <p className="eyebrow">INSIDE INTAKEOS</p>
-                  <h2>A better front door.<br /><em>A smarter way through.</em></h2>
+                  <h2>Build your intake flow.<br /><em>Review every lead.</em></h2>
                 </div>
                 <p>From the questions you ask<br />to the leads your team opens first.</p>
               </div>
@@ -456,7 +461,7 @@ export default function IntakeOSPage() {
                 <p className="eyebrow">PROGRESS YOU CAN MEASURE</p>
                 <h2>Better intake.<br /><em>A stronger practice.</em></h2>
               </div>
-              <a className="quiet-link" href="#results">Explore client results <span>↗</span></a>
+              <Link className="quiet-link" href="/integrations">See supported integrations <span aria-hidden="true">↗</span></Link>
             </div>
             <div className="metrics">
               <div>
@@ -482,11 +487,52 @@ export default function IntakeOSPage() {
             </div>
           </section>
 
+          <section className="io-comparison" id="compare" aria-labelledby="compare-title">
+            <div className="wrap">
+              <p className="eyebrow">CHOOSING LEGAL INTAKE SOFTWARE</p>
+              <h2 id="compare-title">IntakeOS, Lead Docket or Lawmatics?</h2>
+              <p className="io-test">
+                Give each vendor the same scenario. An injured driver starts a chat after hours,
+                leaves out the treatment date and wants to speak to someone. Ask the vendor to
+                show what the next agent sees, who owns the callback and which fields reach your case system.
+              </p>
+              <div className="io-options">
+                <article>
+                  <h3>IntakeOS by Case Compass</h3>
+                  <p>
+                    Your team can review a case while the prospect is still online.
+                    See how <Link href="/solutions/waypoint">Waypoint scores the lead</Link> and how an
+                    agent checks the transcript for missing details. If no agent is free, route the lead to a callback queue.
+                  </p>
+                </article>
+                <article>
+                  <h3>Lead Docket</h3>
+                  <p>
+                    <a href="https://www.leaddocket.com/features/">Lead Docket</a> offers intake forms,
+                    lead tracking and automated follow-up. Already use it? Keep your pipeline there
+                    and send qualified leads, intake details and Waypoint scores from IntakeOS.
+                  </p>
+                </article>
+                <article>
+                  <h3>Lawmatics</h3>
+                  <p>
+                    <a href="https://www.lawmatics.com/client-intake/">Lawmatics</a> combines a legal CRM
+                    with custom forms, automated follow-up and e-signatures. If you’re comparing it
+                    with IntakeOS, ask to see where a staff member takes over from automation.
+                  </p>
+                </article>
+              </div>
+              <button type="button" className="button" onClick={openModal}>
+                See the IntakeOS handoff live <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </section>
+
           <section className="dw-faq">
             <div className="wrap dw-faq-grid">
               <div>
-                <p className="eyebrow">BEFORE YOUR FIRST FLOW</p>
-                <h2>Built for your firm.<br /><em>Connected to your tools.</em></h2>
+                <p className="eyebrow">INTAKEOS FAQ</p>
+                <h2>How IntakeOS fits<br /><em>your firm.</em></h2>
               </div>
               <div>
                 {faqs.map(({ q, a }) => (
@@ -502,11 +548,11 @@ export default function IntakeOSPage() {
           <section className="dw-cta io-cta">
             <div className="wrap">
               <p className="eyebrow">THE NEXT CASE STARTS WITH A CONVERSATION</p>
-              <h2>Make your first impression<br /><em>the start of something.</em></h2>
+              <h2>See a lead reach<br /><em>your case system.</em></h2>
               <div>
-                <p>Let&apos;s build a better intake journey for your firm.</p>
+                <p>Tell us your practice area and the tools you use. We’ll walk through a sample case together.</p>
                 <button type="button" className="button" onClick={openModal}>
-                  Talk about IntakeOS <span>↗</span>
+                  Book an IntakeOS demo <span>↗</span>
                 </button>
               </div>
             </div>

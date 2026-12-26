@@ -203,7 +203,7 @@ export default function IntegrationsPage() {
               Connect intake to the tools your firm already uses
             </h1>
             <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.65)', lineHeight: 1.7, marginBottom: '40px' }}>
-              Case Compass sits between your marketing channels and your CRM. Qualified, scored intake data flows directly into Litify, Filevine, LeadDocket, Clio, and more — no manual re-entry, no rip-and-replace.
+              <Link href="/intakeos" style={{ color: '#fff', textDecoration: 'underline' }}>IntakeOS case intake software</Link> sends qualified leads and intake details to Litify, Filevine, Lead Docket and Clio. Keep the tools your team already uses.
             </p>
             <DemoButton style={{ padding: '14px 32px', borderRadius: '8px', fontSize: '0.9rem' }}>
               See Integrations in Action →
