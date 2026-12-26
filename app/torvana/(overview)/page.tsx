@@ -516,8 +516,8 @@ export default function TorvanaPage() {
             <span>BUILT AROUND<br />SPECIALTY CARE</span>
             <div><Link href="/torvana/imaging-centers">Imaging centers</Link></div>
             <div><Link href="/torvana/orthopedics">Orthopedics</Link></div>
-            <div>Surgery centers</div>
-            <div>Pain management</div>
+            <div><Link href="/torvana/surgery-centers">Surgery centers</Link></div>
+            <div><Link href="/torvana/pain-management">Pain management</Link></div>
             <div>Spine clinics</div>
           </div>
         </div>

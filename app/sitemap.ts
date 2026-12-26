@@ -26,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/torvana', { changeFrequency: 'weekly', priority: 0.98 }),
     entry('/torvana/imaging-centers'),
     entry('/torvana/orthopedics'),
+    entry('/torvana/surgery-centers'),
+    entry('/torvana/pain-management'),
     entry('/dwellex', { changeFrequency: 'weekly', priority: 0.98 }),
 
     // Intake software comparisons
