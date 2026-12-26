@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowDown, MessagesSquare } from 'lucide-react'
 import AnnouncementBanner from '@/components/AnnouncementBanner'
@@ -106,6 +107,33 @@ export default function Comparison({ guide, other }: { guide: Guide; other: Guid
             </ul>
           </div>
         </section>
+        {guide.slug === 'intakeos-vs-lawmatics' && (
+          <section className={styles.agent}>
+            <div className={styles.wrap}>
+              <div>
+                <p className={styles.label}>Inside Agent Workforce</p>
+                <h2>What happens after the score?</h2>
+                <p>
+                  A lead asks to speak to someone before signing. The agent who takes the call
+                  can read the transcript and follow a checklist tied to that intake form.
+                  If the call has to wait, a supervisor can see who owns it and how long the prospect has waited.
+                </p>
+                <ul className={styles.links}>
+                  <li><Link href="/solutions/agent-platform">Explore the agent workspace</Link></li>
+                  <li><Link href="/solutions/esign">See retainer signing</Link></li>
+                  <li><Link href="/solutions/referrals">See partner referrals</Link></li>
+                </ul>
+              </div>
+              <Image
+                src="/images/agent-platform-sop-editor.png"
+                width={1024}
+                height={603}
+                sizes="(max-width: 850px) 90vw, 600px"
+                alt="IntakeOS editor for assigning a live transfer script to specific intake forms"
+              />
+            </div>
+          </section>
+        )}
         <section className={styles.practice}>
           <div className={styles.wrap}>
             <div>

@@ -23,7 +23,7 @@
 .crumbs, .sources { font-size: .875rem; color: #575771; }
 .crumbs { padding-top: 30px; }
 .crumbs a { margin-right: 6px; }
-.hero, .practice .wrap, .bottom .wrap {
+.hero, .agent .wrap, .practice .wrap, .bottom .wrap {
   display: grid;
   grid-template-columns: 1.18fr 1fr;
   align-items: center;
@@ -64,6 +64,8 @@
 .matrix td:first-of-type { background: #f6f5ff; }
 .matrix td span { display: none; }
 .links { color: var(--purple); font-size: .92rem; margin-top: 18px; }
+.agent .wrap { grid-template-columns: 1fr 1.25fr; }
+.agent img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 18px 46px #33226018; }
 .practice { background: #10172e; color: white; }
 .practice .label { color: #b8adff; }
 .practice .wrap, .bottom .wrap { grid-template-columns: 1fr 1.25fr; align-items: start; }
@@ -78,7 +80,7 @@
 .bottom summary { cursor: pointer; font-weight: 600; }
 .bottom details p { margin-top: 14px; }
 @media (max-width: 850px) {
-  .hero, .practice .wrap, .bottom .wrap { grid-template-columns: 1fr; gap: 34px; }
+  .hero, .agent .wrap, .practice .wrap, .bottom .wrap { grid-template-columns: 1fr; gap: 34px; }
   .hero { padding-top: 32px; }
   .matrix th, .matrix td { padding: 14px; }
 }

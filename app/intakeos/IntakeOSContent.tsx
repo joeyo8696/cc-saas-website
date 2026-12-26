@@ -517,9 +517,9 @@ export default function IntakeOSPage() {
                 <article>
                   <h3>Lawmatics</h3>
                   <p>
-                    <a href="https://www.lawmatics.com/client-intake/">Lawmatics</a> combines a legal CRM
-                    with custom forms, automated follow-up and e-signatures. If you’re comparing it
-                    with IntakeOS, ask to see where a staff member takes over from automation.
+                    IntakeOS can replace <a href="https://www.lawmatics.com/client-intake/">Lawmatics</a> for
+                    client intake. Run forms, scoring, automated texts and emails, and e-signatures in IntakeOS.
+                    Give agents the transcript and a practice-specific script when a prospect asks for a call.
                   </p>
                   <Link className="text-link" href="/compare/intakeos-vs-lawmatics">IntakeOS vs. Lawmatics →</Link>
                 </article>
