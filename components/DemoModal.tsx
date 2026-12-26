@@ -1,17 +1,19 @@
 'use client'
 
 import { useEffect } from 'react'
+import SchedulerFrame from './analytics/SchedulerFrame'
 import { X } from 'lucide-react'
 
 const CASE_COMPASS_SCHEDULER_SRC =
   'https://scheduler.zoom.us/case-compass/case-compass-demo?embed=true'
 
 interface DemoModalProps {
+  product?: 'case_compass' | 'torvana'
   isOpen: boolean
   onClose: () => void
 }
 
-export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
+export default function DemoModal({ isOpen, onClose, product = 'case_compass' }: DemoModalProps) {
   useEffect(() => {
     if (!isOpen) return
     const prev = document.body.style.overflow
@@ -27,6 +29,9 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
   }, [isOpen, onClose])
 
   if (!isOpen) return null
+
+  const isTorvana = product === 'torvana'
+  const label = isTorvana ? 'Torvana' : 'Case Compass'
 
   return (
     <div
@@ -83,7 +88,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
               color: '#1c1a33',
             }}
           >
-            Book your Case Compass demo
+            Book your {label} demo
           </h2>
           <button
             type="button"
@@ -104,9 +109,10 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
             <X size={18} />
           </button>
         </div>
-        <iframe
-          src={CASE_COMPASS_SCHEDULER_SRC}
-          title="Schedule a Case Compass demo"
+        <SchedulerFrame
+          product={product}
+          src={isTorvana ? 'https://scheduler.zoom.us/case-compass/torvana-demo?embed=true' : CASE_COMPASS_SCHEDULER_SRC}
+          title={`Schedule a ${label} demo`}
           allow="camera; microphone; fullscreen"
           loading="lazy"
           style={{

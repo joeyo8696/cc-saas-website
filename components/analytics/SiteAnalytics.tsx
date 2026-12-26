@@ -1,18 +1,18 @@
 import Script from 'next/script'
-import { GoogleAnalytics } from '@next/third-parties/google'
+import MarketingAnalytics from './MarketingAnalytics'
 
 /**
  * GA4, LinkedIn Insight, and Meta Pixel.
  * Each tag renders only when its public env var is set.
  */
 export default function SiteAnalytics() {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID
+  const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim()
   const linkedInId = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID
   const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID
 
   return (
     <>
-      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
+      {gaId && /^G-[A-Z0-9]+$/.test(gaId) ? <MarketingAnalytics gaId={gaId} /> : null}
       {linkedInId ? (
         <Script id="linkedin-insight" strategy="afterInteractive">
           {`_linkedin_partner_id=${JSON.stringify(linkedInId)};window._linkedin_data_partner_ids=window._linkedin_data_partner_ids||[];window._linkedin_data_partner_ids.push(_linkedin_partner_id);(function(l){if(!l){window.lintrk=function(a,b){window.lintrk.q.push([a,b])};window.lintrk.q=[]}var s=document.getElementsByTagName("script")[0];var b=document.createElement("script");b.type="text/javascript";b.async=true;b.src="https://snap.licdn.com/li.lms-analytics/insight.min.js";s.parentNode.insertBefore(b,s);})(window.lintrk);`}

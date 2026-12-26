@@ -2,6 +2,16 @@
   var MODAL_ID = 'cc-demo-modal';
   var API_URL = 'https://www.casecompass.io/api/demo-request';
 
+  function track(name) {
+    try {
+      if (location.hostname === 'blog.casecompass.io' && typeof window.gtag === 'function') {
+        window.gtag('event', name, { method: 'blog_form', product: 'case_compass' });
+      }
+    } catch (_) {
+      // Analytics must never interfere with a lead submission.
+    }
+  }
+
   function injectStyles() {
     if (document.getElementById('cc-demo-modal-styles')) return;
     var style = document.createElement('style');
@@ -75,7 +85,9 @@
       var error = document.getElementById('cc-demo-modal-error');
       success.style.display = 'none';
       error.style.display = 'none';
+      if (btn.disabled) return;
       btn.disabled = true;
+      track('demo_request_submit');
       btn.textContent = 'Submitting…';
 
       var payload = {
@@ -92,7 +104,12 @@
         body: JSON.stringify(payload),
       })
         .then(function (res) {
-          if (res.ok) {
+          if (!res.ok) throw new Error('Request rejected');
+          return res.json();
+        })
+        .then(function (result) {
+          if (result.success === true) {
+            track('demo_request_sent');
             success.style.display = 'block';
             document.getElementById('cc-demo-modal-form').reset();
             setTimeout(window.closeDemoModal, 2200);
@@ -101,6 +118,7 @@
           }
         })
         .catch(function () {
+          track('demo_request_failed');
           error.style.display = 'block';
         })
         .finally(function () {
@@ -113,7 +131,9 @@
   window.openDemoModal = function () {
     injectStyles();
     injectModal();
-    document.getElementById(MODAL_ID).classList.add('open');
+    var modal = document.getElementById(MODAL_ID);
+    if (!modal.classList.contains('open')) track('demo_open');
+    modal.classList.add('open');
     document.body.style.overflow = 'hidden';
   };
 
