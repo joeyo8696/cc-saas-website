@@ -110,6 +110,13 @@
         .then(function (result) {
           if (result.success === true) {
             track('demo_request_sent');
+            try {
+              if (location.hostname === 'blog.casecompass.io' && typeof window.fbq === 'function') {
+                window.fbq('track', 'Lead');
+              }
+            } catch (_) {
+              // A blocked pixel must not turn a successful submission into an error.
+            }
             success.style.display = 'block';
             document.getElementById('cc-demo-modal-form').reset();
             setTimeout(window.closeDemoModal, 2200);

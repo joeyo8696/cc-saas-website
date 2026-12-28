@@ -28,6 +28,16 @@ export function trackEvent(name: string, params?: EventParams) {
   }
 }
 
+export function trackDemoLead() {
+  if (typeof window === 'undefined' || window.location.hostname !== 'www.casecompass.io') return
+  const { fbq } = window as Window & { fbq?: (command: 'track', event: 'Lead') => void }
+  try {
+    fbq?.('track', 'Lead')
+  } catch {
+    // Pixel failures must not interrupt the booking flow.
+  }
+}
+
 export function captureAttribution() {
   if (typeof window === 'undefined') return
   const params = new URLSearchParams(window.location.search)
