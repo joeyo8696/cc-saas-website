@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, type ComponentPropsWithoutRef } from 'react'
-import { trackEvent } from '@/lib/analytics'
+import { trackDemoLead, trackEvent } from '@/lib/analytics'
 
 const zoom = 'https://scheduler.zoom.us'
 // Keep opaque booking IDs in memory only. Never send Zoom payloads to analytics.
@@ -31,6 +31,7 @@ export default function SchedulerFrame({ src, product, placement, ...props }: Pr
       const id = event.data.payload?.scheduledEventId
       if (typeof id !== 'string' || !id.trim() || seen.has(id)) return
       seen.add(id)
+      trackDemoLead()
       trackEvent('demo_booked', params)
       if (product === 'dwellex') trackEvent('dwellex_demo_submit', params)
     }
