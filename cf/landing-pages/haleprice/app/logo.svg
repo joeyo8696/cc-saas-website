@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Hale + Price">
+  <rect width="48" height="48" rx="10" fill="#1F3A5F"/>
+  <path d="M11 13v22M22 13v22M11 24h11" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+  <path d="M29 35V13h4.5a6.5 6.5 0 0 1 0 13H29" stroke="#D9A441" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

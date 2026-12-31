@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(sessionStorage.getItem('hp_demo_auth')!=='granted'){window.location.replace('../')}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Social Media Harm Claims | Hale + Price, LLP</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --navy: #1F3A5F; --navy-deep: #132740; --gold: #D9A441; --tint: #F4F6F9; --line: #e1e6ee; --text: #1a2233; --soft: #5b6676; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: #fff; line-height: 1.6; }
+  h1, h2 { font-family: Georgia, 'Times New Roman', serif; line-height: 1.2; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .demo-bar { background: #fff6e0; color: #5c4200; font-size: 13px; text-align: center; padding: 7px 16px; }
+  nav { border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); }
+  .brand img { width: 44px; height: 44px; }
+  .brand b { display: block; font-family: Georgia, serif; font-size: 19px; line-height: 1.2; }
+  .brand span { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--soft); }
+  .links { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+  .links a { color: var(--soft); text-decoration: none; }
+  .links a.btn { color: var(--navy-deep); }
+  .btn { display: inline-block; background: var(--gold); color: var(--navy-deep); font-weight: 700; text-decoration: none; border: 0; border-radius: 8px; padding: 11px 20px; font-size: 15px; cursor: pointer; font-family: inherit; }
+  header { background: linear-gradient(150deg, var(--navy), var(--navy-deep)); color: #fff; padding: 72px 0 80px; }
+  header h1 { font-size: clamp(32px, 5vw, 50px); max-width: 720px; }
+  header p { font-size: 18px; max-width: 600px; margin: 18px 0 30px; color: #d5deea; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 30px; font-size: 14px; color: #b9c6d8; list-style: none; }
+  .facts li::before { content: "✓ "; color: var(--gold); }
+  section { padding: 68px 0; scroll-margin-top: 16px; }
+  section.tint { background: var(--tint); }
+  h2 { font-size: 30px; color: var(--navy); margin-bottom: 10px; }
+  .lede { color: var(--soft); max-width: 640px; margin-bottom: 34px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .card h3 { font-size: 16px; color: var(--navy); margin-bottom: 8px; }
+  .card p { font-size: 14.5px; color: var(--soft); }
+  .num { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; margin-bottom: 14px; }
+  .note { font-size: 13.5px; color: var(--soft); margin-top: 18px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+  details p { color: var(--soft); font-size: 14.5px; margin-top: 10px; }
+  footer { background: var(--navy-deep); color: #b9c6d8; font-size: 13.5px; padding: 40px 0 110px; }
+  footer b { color: #fff; }
+  footer p { margin-bottom: 12px; }
+  .bot-glow { animation: botGlow 1.4s ease-in-out 3; }
+  @keyframes botGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(217,164,65,0); } 50% { box-shadow: 0 0 0 10px rgba(217,164,65,.55); } }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .links a:not(.btn) { display: none; }
+    nav .wrap { padding-left: 14px; padding-right: 14px; }
+    .brand img { width: 36px; height: 36px; }
+    .brand b { font-size: 16px; white-space: nowrap; }
+    .brand span { font-size: 9px; white-space: nowrap; }
+    nav .btn { padding: 9px 12px; font-size: 13px; white-space: nowrap; }
+    header { padding: 48px 0 56px; }
+    section { padding: 48px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Demonstration site. Hale + Price is a fictional firm. Nothing here is legal advice or an offer of representation. Use made-up details.</div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="logo.svg" alt="">
+      <div><b>Hale + Price</b><span>Trial Lawyers</span></div>
+    </a>
+    <div class="links">
+      <a href="#qualify">Who may qualify</a>
+      <a href="#process">How it works</a>
+      <a href="#form">Web form</a>
+      <a href="#faq">Questions</a>
+      <button class="btn" type="button" onclick="openChat()">Free case review</button>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <h1>Did social media harm your child, or you as a teenager?</h1>
+    <p>Families across the country say platforms were designed to keep young people scrolling, and that their mental health paid for it. Tell us what happened and we will review it with you.</p>
+    <div class="actions">
+      <button class="btn" type="button" onclick="openChat()">Start your free case review</button>
+    </div>
+    <ul class="facts">
+      <li>No fee unless there is a recovery</li>
+      <li>Confidential</li>
+      <li>Parents and guardians can apply</li>
+    </ul>
+  </div>
+</header>
+
+<section id="qualify">
+  <div class="wrap">
+    <h2>Who may qualify</h2>
+    <p class="lede">We look at claims about harm linked to platforms such as Instagram, Facebook, TikTok, Snapchat and YouTube. Every claim is reviewed on its own facts.</p>
+    <div class="grid">
+      <div class="card"><h3>Use started young</h3><p>The person began using one or more of these platforms as a child or teenager, often daily and for long stretches.</p></div>
+      <div class="card"><h3>A serious injury followed</h3><p>For example depression, anxiety, an eating disorder, self-harm or suicidal thoughts that began or worsened during that use.</p></div>
+      <div class="card"><h3>Care was sought</h3><p>A doctor, therapist or other licensed provider diagnosed or treated it. Records help, but you do not need them to start.</p></div>
+    </div>
+    <p class="note">Not sure? Answer the questions anyway. Deadlines apply to legal claims, so it is better to ask early.</p>
+  </div>
+</section>
+
+<section id="process" class="tint">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lede">Most people finish the first step in one sitting.</p>
+    <div class="grid">
+      <div class="card"><div class="num">1</div><h3>Answer the questions</h3><p>Start the chat on this page. It asks about the claimant, the platforms used and what happened.</p></div>
+      <div class="card"><div class="num">2</div><h3>We review your answers</h3><p>You may be asked to sign an agreement right away, or an attorney may follow up with you first.</p></div>
+      <div class="card"><div class="num">3</div><h3>We build the claim</h3><p>If we take the case, we collect records and prepare the fact sheet, and keep you updated by email.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="form">
+  <div class="wrap">
+    <h2>Prefer a form?</h2>
+    <p class="lede">The same questions as the chat, on the page. Use whichever you like.</p>
+    <div id="cc-webform-container"></div>
+  </div>
+</section>
+
+<section id="faq" class="tint">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <p class="lede">Short answers. An attorney can give you the long ones.</p>
+    <details><summary>What does it cost?</summary><p>Nothing up front. The fee is a share of any recovery. If there is no recovery, you owe no attorney fee.</p></details>
+    <details><summary>Can I file for my child?</summary><p>Yes. A parent or legal guardian can answer the questions and sign for a minor.</p></details>
+    <details><summary>Is this a class action?</summary><p>Many of these claims are coordinated in federal court as MDL 3047. That is not a class action: each person's claim stays their own.</p></details>
+    <details><summary>Does my child still have to be using the apps?</summary><p>No. What matters is the use at the time and what followed. Please do not delete accounts or devices, since they can be evidence.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Hale + Price, LLP</b><br>100 Example Street, Suite 400, Rochester, NY 14604 · (585) 555-0142 · hello@haleprice.example</p>
+    <p>Demonstration site for software testing. The firm, address and contact details are fictional. Nothing on this page is legal advice, an advertisement for legal services or an offer of representation.</p>
+  </div>
+</footer>
+
+<script>
+  // "Start your free case review": open the bubble, or draw the eye to the open panel
+  function openChat() {
+    var panel = document.querySelector('.wc-chatview-panel');
+    var bubble = document.querySelector('.wc-floating');
+    var open = panel && !panel.classList.contains('wc-chatview-panel__closed');
+    var target = open ? panel : bubble;
+    if (!target) return;
+    if (!open) {
+      bubble.click();
+      target = panel || bubble;
+    }
+    target.classList.remove('bot-glow');
+    void target.offsetWidth;
+    target.classList.add('bot-glow');
+  }
+</script>
+
+<!-- Case Compass web form (QA), same intake as the chat -->
+<script>
+  (function () {
+    var origin = 'https://sandboxca26.casecompass.io';
+    var iframe = document.createElement('iframe');
+    iframe.id = 'cc-webform';
+    iframe.title = 'Case review form';
+    iframe.style.cssText = 'border: 0; min-height: 600px; width: 100%;';
+    iframe.src = origin + '/webform?form_id=32&page_url=' + encodeURIComponent(window.location.href);
+    document.getElementById('cc-webform-container').appendChild(iframe);
+    window.addEventListener('message', function (event) {
+      if (event.origin !== origin || event.source !== iframe.contentWindow) return;
+      if (event.data && event.data.type === 'cc-webform-resize' && event.data.height) {
+        iframe.style.height = event.data.height + 'px';
+      }
+    });
+  })();
+</script>
+
+<!-- Case Compass intake chat (QA) -->
+<script>
+  !function () {
+    var t = document.createElement('script');
+    t.src = 'https://drgyhutd5aufr.cloudfront.net/botchat.js';
+    var e = document.createElement('link');
+    e.setAttribute('rel', 'stylesheet');
+    e.setAttribute('type', 'text/css');
+    e.setAttribute('href', 'https://drgyhutd5aufr.cloudfront.net/botchat.css');
+    document.head.appendChild(e);
+    var d = document.createElement('div');
+    d.setAttribute('id', 'bot');
+    document.body.appendChild(d);
+    t.onload = function () {
+      BotChat.App({
+        directLine: { secret: 'x0uGCL5DEtE.F3UWHhGSzo9uA5ir030_Yb9gtHajHYlgJY3U6jKW5Yg' },
+        gid: 'https://qa-api.casecompass.io',
+        tenant: 'sandboxca26',
+        form_id: 32
+      }, document.getElementById('bot'));
+    };
+    document.head.appendChild(t);
+  }();
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Hale + Price — Demo Access</title>
+<link rel="icon" type="image/svg+xml" href="app/logo.svg">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #132740; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .card { background: #fff; border-radius: 16px; padding: 40px 36px; width: 100%; max-width: 400px; text-align: center; }
+  img { width: 56px; height: 56px; margin-bottom: 20px; }
+  h1 { font-size: 20px; color: #1F3A5F; margin-bottom: 8px; }
+  p { font-size: 14px; color: #5b6676; line-height: 1.6; margin-bottom: 24px; }
+  label { position: absolute; left: -9999px; }
+  input { width: 100%; border: 1px solid #cfd6e0; border-radius: 8px; padding: 13px 14px; font-size: 15px; margin-bottom: 12px; font-family: inherit; }
+  input:focus { outline: 2px solid #1F3A5F; outline-offset: 1px; }
+  button { width: 100%; background: #1F3A5F; color: #fff; border: 0; border-radius: 8px; padding: 14px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .err { color: #b42318; margin: 12px 0 0; display: none; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <img src="app/logo.svg" alt="">
+    <h1>Hale + Price demo</h1>
+    <p>This demonstration site is for invited guests. Enter the password you were given.</p>
+    <form id="gate">
+      <label for="pw">Password</label>
+      <input type="password" id="pw" placeholder="Password" autocomplete="current-password" autofocus required>
+      <button type="submit">Enter</button>
+      <p class="err" id="err" role="alert">Incorrect password.</p>
+    </form>
+  </main>
+<script>
+  const HASH = 'dabeb1423bafa5277aa4b87ec576c9a6d6580bce2bef87238775700b2f50ff82';
+  if (sessionStorage.getItem('hp_demo_auth') === 'granted') window.location.replace('app/');
+  document.getElementById('gate').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = document.getElementById('pw');
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input.value.trim()));
+    const hex = Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+    if (hex === HASH) {
+      sessionStorage.setItem('hp_demo_auth', 'granted');
+      window.location.replace('app/');
+    } else {
+      document.getElementById('err').style.display = 'block';
+      input.value = '';
+      input.focus();
+    }
+  });
+</script>
+</body>
+</html>
